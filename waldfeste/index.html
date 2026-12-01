@@ -89,7 +89,7 @@ footer a{color:#fff}
  <div class="wrap grid">
   <div>
    <h1>Waldfest-Sommer 2027 mit Alkohol für Julia rund um München</h1>
-   <p>Blasmusik unter Buchen, Steckerlfisch, Bar-Hütten bis in die Früh: Hier sind die Wald- und Trachtenfeste im Münchner Umland, sortiert nach Beliebtheit, mit Fahrstrecke ab München und voraussichtlichem Termin. Prost, Julia!</p>
+   <p>Blasmusik unter Buchen, Steckerlfisch, Bar-Hütten bis in die Früh: Hier sind die Wald- und Trachtenfeste im Münchner Umland, vom Tegernsee bis an den Chiemsee, sortiert nach Beliebtheit, mit Fahrstrecke ab München und voraussichtlichem Termin. Prost, Julia!</p>
    <div class="stats" id="stats"></div>
   </div>
  </div>
@@ -103,6 +103,11 @@ footer a{color:#fff}
    <button data-s="beliebt" aria-pressed="true">Nach Beliebtheit</button>
    <button data-s="km" aria-pressed="false">Nach Entfernung</button>
    <button data-s="datum" aria-pressed="false">Nach Datum</button>
+  </span>
+  <span class="seg" role="group" aria-label="Region" id="reg">
+   <button data-r="" aria-pressed="true">Alle</button>
+   <button data-r="o" aria-pressed="false">Tegernsee &amp; Oberland</button>
+   <button data-r="c" aria-pressed="false">Chiemsee &amp; Chiemgau</button>
   </span>
  </div>
  <div class="note" style="margin:0 0 8px;background:light-dark(#eef3ec,#1d3326);color:var(--ink)"><strong>Termine 2027 sind Prognosen.</strong> Die Vereine veröffentlichen ihre Daten meist erst im Frühjahr. Die Angaben hier sind aus dem Rhythmus von 2026 abgeleitet (gleiches Wochenende). Bei Regen gibt es fast immer einen Ausweichtermin.</div>
@@ -130,44 +135,54 @@ footer a{color:#fff}
 <footer class="band"><div class="wrap">
  <p><strong>Wie die Beliebtheit eingestuft ist:</strong> Redaktionelle Einschätzung nach Größe, Festdauer, Bekanntheit über die Region hinaus und Aussagen der Tourismusseiten (z. B. „besonders beliebt“, „wichtigster Treffpunkt“). Offizielle Besucherzahlen veröffentlichen die meisten Vereine nicht.</p>
  <p><strong>Entfernung:</strong> grob geschätzte Fahrstrecke ab Marienplatz. Für die genaue Route bitte einen Routenplaner nutzen.</p><p><strong>Bilder:</strong> gezeichnete Illustrationen der jeweiligen Festart, keine Originalfotos. Echte Fotos gibt es über den Link „Mehr &amp; Fotos“ bei jedem Fest.</p>
- <p><strong>Quellen (Stand 1.12.2026):</strong> <a href="https://bachmair-weissach.com/kunst-kultur/waldfeste-und-seefeste/">Bachmair Weissach – Waldfeste Tegernsee 2026</a> · <a href="https://www.tegernsee.com/en/waldfeste">tegernsee.com – Waldfeste</a> · <a href="https://waldfest.de/">waldfest.de</a> · <a href="https://www.festivalsindeutschland.de/festival/waldfeste-tegernsee-saison">festivalsindeutschland.de</a>. Vor dem Besuch die Termine beim Verein oder der Tourist-Info prüfen.</p>
+ <p><strong>Quellen (Stand 1.12.2026):</strong> <a href="https://bachmair-weissach.com/kunst-kultur/waldfeste-und-seefeste/">Bachmair Weissach – Waldfeste Tegernsee 2026</a> · <a href="https://www.tegernsee.com/en/waldfeste">tegernsee.com – Waldfeste</a> · <a href="https://waldfest.de/">waldfest.de</a> · <a href="https://www.festivalsindeutschland.de/festival/waldfeste-tegernsee-saison">festivalsindeutschland.de</a> · <a href="https://www.chieming.de/fileadmin/Gemeinde/Dateien/Broschueren_TI/260624_Veranstaltungskalender_Juli_2026_druck_300.pdf">Veranstaltungskalender 6 am Chiemsee, Juli 2026</a> · <a href="https://urlaub-rimsting.de/wp-content/uploads/2026/02/2026Brosch_Veranstaltungen-Gastronomie-UrlaubsABC_0126.pdf">Veranstaltungen Rimsting/Breitbrunn/Eggstätt 2026</a>. Am Chiemsee gibt es nur wenige klassische Waldfeste, deshalb sind dort auch die großen Seefeste der Vereine dabei. Vor dem Besuch die Termine beim Verein oder der Tourist-Info prüfen.</p>
 </div></footer>
 
 <script>
 {
 const D=[
- {sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachten-Waldfest der Hirschbergler",o:"Kreuth, am Fuß des Wallbergs",lk:"Miesbach",t:3,km:54,b:165,d:"2027-06-27",dt:"So 27. Juni",aw:"Ausweich: So 4. Juli",
+ {r:"o",sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachten-Waldfest der Hirschbergler",o:"Kreuth, am Fuß des Wallbergs",lk:"Miesbach",t:3,km:54,b:165,d:"2027-06-27",dt:"So 27. Juni",aw:"Ausweich: So 4. Juli",
   x:"Das gesellschaftliche Ereignis der Tegernseer Saison: Hier trifft sich das ganze Tal, und wer sich lange nicht gesehen hat, sieht sich hier. Beginn schon am Vormittag, Tracht ist Pflicht im Herzen.",tags:["Tagesfest ab 10 Uhr","Tracht","Treffpunkt"],go:"BOB bis Tegernsee, weiter mit Bus Richtung Kreuth",q:"tegernsee.com nennt es den wichtigsten Treffpunkt der Saison"},
- {sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest der Tegernseer Vereine",o:"Schmetterlingsgarten vor Schloss Tegernsee",lk:"Miesbach",t:3,km:49,b:164,d:"2027-07-16",dt:"Fr 16.–So 18. Juli",aw:"Ausweich: 23.–25. Juli",
+ {r:"o",sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest der Tegernseer Vereine",o:"Schmetterlingsgarten vor Schloss Tegernsee",lk:"Miesbach",t:3,km:49,b:164,d:"2027-07-16",dt:"Fr 16.–So 18. Juli",aw:"Ausweich: 23.–25. Juli",
   x:"Drei Tage im wohl schönsten Festgelände am See. Freitag und Samstag geht's mit Partystimmung zu, der Sonntag ist gemütlich mit Blasmusik und Brotzeit.",tags:["3 Tage","Party Fr/Sa","Familie So"],go:"BOB bis Bahnhof Tegernsee, ca. 10 Min. zu Fuß",q:""},
- {sc:"bar",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Ski-Club Rottach-Egern",o:"Waldfestplatz Lori-Feichta, Rottach-Egern",lk:"Miesbach",t:3,km:53,b:163,d:"2027-07-30",dt:"Fr 30.–Sa 31. Juli",aw:"Ausweich: 6./7. Aug.",
+ {r:"o",sc:"bar",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Ski-Club Rottach-Egern",o:"Waldfestplatz Lori-Feichta, Rottach-Egern",lk:"Miesbach",t:3,km:53,b:163,d:"2027-07-30",dt:"Fr 30.–Sa 31. Juli",aw:"Ausweich: 6./7. Aug.",
   x:"Legendär für seine Bar unter freiem Himmel zwischen Bach und Bäumen; gefeiert wird oft bis in die frühen Morgenstunden. Gilt als eines der beliebtesten Feste am See.",tags:["Bar bis spät","Abendfest","Jung & Alt"],go:"BOB bis Tegernsee, Bus nach Rottach-Egern",q:""},
- {sc:"bar",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest FC Real Kreuth",o:"Leonhardstoana Hof, Kreuth",lk:"Miesbach",t:3,km:55,b:167,d:"2027-06-11",dt:"Fr 11.–Sa 12. Juni",aw:"Ausweich: 18./19. Juni",
+ {r:"o",sc:"bar",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest FC Real Kreuth",o:"Leonhardstoana Hof, Kreuth",lk:"Miesbach",t:3,km:55,b:167,d:"2027-06-11",dt:"Fr 11.–Sa 12. Juni",aw:"Ausweich: 18./19. Juni",
   x:"Der Auftakt der Waldfest-Saison am Tegernsee. Tegernseer Bier, Live-Musik und bayerische Schmankerl, laut Tourismusseiten besonders beliebt.",tags:["Saisonauftakt","Live-Musik","Abendfest"],go:"BOB bis Tegernsee, Bus Richtung Kreuth/Achenpass",q:""},
- {sc:"hang",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Ski-Club Ostin am Ödberg",o:"Skigebiet Oedberg, Gmund",lk:"Miesbach",t:3,km:46,b:162,d:"2027-08-05",dt:"Do 5.–Sa 7. Aug.",aw:"Ausweich: 8./9. Aug.",
+ {r:"o",sc:"hang",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Ski-Club Ostin am Ödberg",o:"Skigebiet Oedberg, Gmund",lk:"Miesbach",t:3,km:46,b:162,d:"2027-08-05",dt:"Do 5.–Sa 7. Aug.",aw:"Ausweich: 8./9. Aug.",
   x:"Der große Abschluss der Tegernseer Waldfestsaison: drei Tage am Skihang, wenn das ganze Tal noch einmal zusammenkommt.",tags:["Saisonfinale","3 Tage","Party"],go:"BOB bis Gmund, dann ca. 20 Min. zu Fuß",q:""},
- {sc:"zelt",u:"https://www.festivalsindeutschland.de/festival/waldsommer-geretsried",n:"Waldsommer Geretsried",o:"Festplatz Jahnstraße, Geretsried",lk:"Bad Tölz-Wolfratshausen",t:3,km:31,b:-167,d:"2027-07-23",dt:"Fr 23. Juli–So 1. Aug.",aw:"",
+ {r:"o",sc:"zelt",u:"https://www.festivalsindeutschland.de/festival/waldsommer-geretsried",n:"Waldsommer Geretsried",o:"Festplatz Jahnstraße, Geretsried",lk:"Bad Tölz-Wolfratshausen",t:3,km:31,b:-167,d:"2027-07-23",dt:"Fr 23. Juli–So 1. Aug.",aw:"",
   x:"Kein klassisches Vereins-Waldfest, sondern ein zehntägiges Sommervolksfest seit 1949 mit Festzelt, Fahrgeschäften und Familientagen. Das nächstgelegene große Fest dieser Liste.",tags:["10 Tage","Festzelt","Fahrgeschäfte"],go:"S7 bis Wolfratshausen, Bus 374 bis Jahnstraße",q:""},
- {sc:"zelt",u:"https://www.festivalsindeutschland.de/festival/waldfest-sc-schliersee",n:"Waldfest des SC Schliersee",o:"Waldfestplatz an der Seestraße, Schliersee",lk:"Miesbach",t:2,km:49,b:154,d:"2027-08-13",dt:"ca. Fr 13.–Mo 16. Aug.",aw:"rund um Mariä Himmelfahrt",
+ {r:"o",sc:"zelt",u:"https://www.festivalsindeutschland.de/festival/waldfest-sc-schliersee",n:"Waldfest des SC Schliersee",o:"Waldfestplatz an der Seestraße, Schliersee",lk:"Miesbach",t:2,km:49,b:154,d:"2027-08-13",dt:"ca. Fr 13.–Mo 16. Aug.",aw:"rund um Mariä Himmelfahrt",
   x:"Vier Festtage um den 15. August mit Festzug vom Bahnhof, beheiztem Festzelt und Biergarten. Ideal, wenn das Wetter mal nicht mitspielt.",tags:["4 Tage","Festzelt","Festzug"],go:"BRB bis Schliersee, Festzug startet am Bahnhof",q:""},
- {sc:"bar",u:"https://waldfest.de/waldfest/waldfest-des-trachtenvereins-bad-wiessee/",n:"Waldfest Trachtenverein Bad Wiessee",o:"Kurpark Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-08-01",dt:"So 1. Aug.",aw:"Ausweich: So 8. Aug.",
+ {r:"o",sc:"bar",u:"https://waldfest.de/waldfest/waldfest-des-trachtenvereins-bad-wiessee/",n:"Waldfest Trachtenverein Bad Wiessee",o:"Kurpark Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-08-01",dt:"So 1. Aug.",aw:"Ausweich: So 8. Aug.",
   x:"Start um 10 Uhr mit Messe, danach Waldfestprogramm mit Schießbuden und Glückshafen. Später wird an Bar- und Weinhütten bis in die Morgenstunden gefeiert.",tags:["Messe","Schießbude","Weinhütte"],go:"BOB bis Gmund, Bus nach Bad Wiessee",q:""},
- {sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest TSV Bad Wiessee",o:"Kurpark Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-06-18",dt:"Fr 18.–Sa 19. Juni",aw:"Ausweich: 10./11. Juli",
+ {r:"o",sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest TSV Bad Wiessee",o:"Kurpark Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-06-18",dt:"Fr 18.–Sa 19. Juni",aw:"Ausweich: 10./11. Juli",
   x:"Sportverein-Waldfest mit Tanzboden und Tegernseer Bier, früh in der Saison und unkompliziert.",tags:["Tanzboden","Abendfest"],go:"BOB bis Gmund, Bus nach Bad Wiessee",q:""},
- {sc:"hang",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Skiclub Bad Wiessee",o:"Waldfestplatz Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-07-02",dt:"Ende Juni / Anfang Juli",aw:"",
+ {r:"o",sc:"hang",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Skiclub Bad Wiessee",o:"Waldfestplatz Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-07-02",dt:"Ende Juni / Anfang Juli",aw:"",
   x:"Mit Gebirgsgrill und Bergblick. 2026 nannten die Quellen unterschiedliche Termine (26./27. Juni bzw. 3./4. Juli), daher hier nur die ungefähre Lage im Kalender.",tags:["Gebirgsgrill","Bergblick"],go:"BOB bis Gmund, Bus nach Bad Wiessee",q:""},
- {sc:"buchen",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Skiclub Kreuth",o:"Skiclub Kreuth, Kreuth",lk:"Miesbach",t:2,km:57,b:167,d:"2027-07-09",dt:"Fr 9.–Sa 10. Juli",aw:"Ausweich: Mitte Juli",
+ {r:"o",sc:"buchen",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Skiclub Kreuth",o:"Skiclub Kreuth, Kreuth",lk:"Miesbach",t:2,km:57,b:167,d:"2027-07-09",dt:"Fr 9.–Sa 10. Juli",aw:"Ausweich: Mitte Juli",
   x:"Das Waldfest ganz im Süden des Tals, kurz vor den Bergen: Skiclub-Gemütlichkeit mit Blasmusik und Barbetrieb am Abend.",tags:["Abendfest","Bergnähe"],go:"BOB bis Tegernsee, Bus Richtung Kreuth",q:""},
- {sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachtenwaldfest der Wallberger",o:"Waldfestplatz Lori-Feichta, Rottach-Egern",lk:"Miesbach",t:2,km:53,b:163,d:"2027-08-08",dt:"So 8. Aug.",aw:"Ausweich: 14./15. Aug.",
+ {r:"o",sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachtenwaldfest der Wallberger",o:"Waldfestplatz Lori-Feichta, Rottach-Egern",lk:"Miesbach",t:2,km:53,b:163,d:"2027-08-08",dt:"So 8. Aug.",aw:"Ausweich: 14./15. Aug.",
   x:"Trachtenverein-Fest auf demselben Platz wie der Ski-Club: tagsüber Plattler, Blasmusik und Brotzeit, einer der letzten Termine des Sommers.",tags:["Tagesfest","Tracht","Plattler"],go:"BOB bis Tegernsee, Bus nach Rottach-Egern",q:""},
- {sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachten-Waldfest der Leonhardstoana",o:"Trachtenverein D'Leonhardstoana, Kreuth",lk:"Miesbach",t:2,km:55,b:167,d:"2027-07-25",dt:"So 25. Juli",aw:"Ausweich: So 1. Aug.",
+ {r:"o",sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachten-Waldfest der Leonhardstoana",o:"Trachtenverein D'Leonhardstoana, Kreuth",lk:"Miesbach",t:2,km:55,b:167,d:"2027-07-25",dt:"So 25. Juli",aw:"Ausweich: So 1. Aug.",
   x:"Sonntagsfest des Kreuther Trachtenvereins, traditionell und familiär, mit Tanzeinlagen und bayerischer Musik.",tags:["Tagesfest","Tracht","Familie"],go:"BOB bis Tegernsee, Bus Richtung Kreuth",q:""},
- {sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Gebirgsschützen Tegernsee",o:"Gebirgsschützenhütte, Rottach-Egern",lk:"Miesbach",t:1,km:52,b:164,d:"2027-06-20",dt:"So 20. Juni",aw:"Ausweich: So 11. Juli",
+ {r:"o",sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Gebirgsschützen Tegernsee",o:"Gebirgsschützenhütte, Rottach-Egern",lk:"Miesbach",t:1,km:52,b:164,d:"2027-06-20",dt:"So 20. Juni",aw:"Ausweich: So 11. Juli",
   x:"Beginnt mit einer Feldmesse um 10 Uhr, danach ein ruhiger, sehr traditioneller Festtag an der Schützenhütte. Weniger Trubel, viel Tracht.",tags:["Feldmesse","Tradition","ruhig"],go:"BOB bis Tegernsee, Bus nach Rottach-Egern",q:""},
- {sc:"buchen",u:"https://www.festivalsindeutschland.de/festival/waldfest-schaftlach-piesenkam",n:"Waldfest Trachtenverein Schaftlach-Piesenkam",o:"Buchenwald beim Sportheim, Waakirchen-Schaftlach",lk:"Miesbach",t:1,km:40,b:169,d:"2027-07-31",dt:"Sa 31. Juli–So 1. Aug.",aw:"Ausweich: 7./8. Aug.",
+ {r:"o",sc:"buchen",u:"https://www.festivalsindeutschland.de/festival/waldfest-schaftlach-piesenkam",n:"Waldfest Trachtenverein Schaftlach-Piesenkam",o:"Buchenwald beim Sportheim, Waakirchen-Schaftlach",lk:"Miesbach",t:1,km:40,b:169,d:"2027-07-31",dt:"Sa 31. Juli–So 1. Aug.",aw:"Ausweich: 7./8. Aug.",
   x:"Ein urig-bayerisches Fest unter alten Buchen: Schuhplattler, Figurentänze und Goaßlschnalzer, dazu Brotzeit, Kaffee und Kuchen. Samstag ab 16 Uhr, Sonntag ab 12 Uhr.",tags:["Buchenwald","Goaßlschnalzer","Familie"],go:"BOB bis Bahnhof Schaftlach, kurzer Fußweg",q:""},
- {sc:"tracht",u:"https://www.festivalsindeutschland.de/festival/grosses-waldfest-ruhpolding",n:"Großes Waldfest Ruhpolding",o:"Laubau bei Ruhpolding",lk:"Traunstein",t:1,km:92,b:119,d:"2027-06-19",dt:"Sa 19. Juni",aw:"",
-  x:"Über 100 Jahre Tradition des Trachtenvereins D'Rauschberger-Zell, mit Blasmusik, Trachtentänzen, Kinderprogramm und freiem Eintritt. Schon ein Tagesausflug, aber lohnend.",tags:["seit 1920","Tagesausflug","Familie"],go:"Zug bis Traunstein, weiter nach Ruhpolding",q:""}
+ {r:"c",sc:"tracht",u:"https://www.festivalsindeutschland.de/festival/grosses-waldfest-ruhpolding",n:"Großes Waldfest Ruhpolding",o:"Laubau bei Ruhpolding",lk:"Traunstein",t:1,km:92,b:119,d:"2027-06-19",dt:"Sa 19. Juni",aw:"",
+  x:"Über 100 Jahre Tradition des Trachtenvereins D'Rauschberger-Zell, mit Blasmusik, Trachtentänzen, Kinderprogramm und freiem Eintritt. Schon ein Tagesausflug, aber lohnend.",tags:["seit 1920","Tagesausflug","Familie"],go:"Zug bis Traunstein, weiter nach Ruhpolding",q:""},
+ {r:"c",sc:"buchen",u:"https://www.chieming.de/fileadmin/Gemeinde/Dateien/Broschueren_TI/260624_Veranstaltungskalender_Juli_2026_druck_300.pdf",n:"Waldfest TSV Chieming",o:"Liegewiese vor der Klinik Alpenhof, Chiemseering, Chieming",lk:"Traunstein",t:2,km:76,b:111,d:"2027-07-03",dt:"Sa 3. Juli",aw:"Ausweich: Sa 10. Juli",
+  x:"Das Waldfest am Ostufer des Chiemsees: ab Mittag geht's los, mit Bewirtung und Bar bis in den Abend. Für Kinder gibt es Hüpfburg und Torwandschießen.",tags:["Ostufer","Bar","Familie"],go:"Zug bis Traunstein, Bus nach Chieming",q:""},
+ {r:"c",sc:"see",u:"https://www.festivalsindeutschland.de/index.php/en/festival/seefest-prien",n:"Seefest der Wasserwacht Prien",o:"Strandbad Prienavera, Prien am Chiemsee",lk:"Rosenheim",t:2,km:66,b:118,d:"2027-07-10",dt:"Sa 10. Juli",aw:"",
+  x:"Kein Waldfest, aber der Sommer-Treffpunkt am Westufer seit 1983: Live-Musik direkt am Ufer, Kinderprogramm am Nachmittag und beleuchtete Wasserwacht-Boote am Abend. 2026 kostete der Eintritt 4 €.",tags:["Seefest","seit 1983","Abend am See"],go:"Zug bis Prien, ca. 15 Min. zu Fuß zum Ufer",q:""},
+ {r:"c",sc:"see",u:"https://urlaub-rimsting.de/wp-content/uploads/2026/02/2026Brosch_Veranstaltungen-Gastronomie-UrlaubsABC_0126.pdf",n:"See- und Strandfest Trachtenverein Breitbrunn",o:"Strandbad Breitbrunn am Chiemsee",lk:"Rosenheim",t:2,km:67,b:114,d:"2027-07-24",dt:"Sa 24. Juli",aw:"Ausweich: Sa 31. Juli",
+  x:"Abends am Strand: Blaskapelle, Plattler-Auftritte des Trachtenvereins und Barbetrieb mit Blick über den See.",tags:["Seefest","Blaskapelle","Bar"],go:"Zug bis Prien, Bus nach Breitbrunn",q:""},
+ {r:"c",sc:"buchen",u:"https://urlaub-rimsting.de/wp-content/uploads/2026/02/2026Brosch_Veranstaltungen-Gastronomie-UrlaubsABC_0126.pdf",n:"Waldfest ASV Eggstätt",o:"Hartsee-Freizeitgelände, Eggstätt",lk:"Rosenheim",t:1,km:65,b:112,d:"2027-07-11",dt:"So 11. Juli",aw:"Ausweich: So 18. Juli",
+  x:"Kleines Sonntags-Waldfest an der Eggstätter Seenplatte, nördlich vom Chiemsee: Musik, Spiele und Tombola. Ideal mit einem Sprung in den Hartsee.",tags:["Seenplatte","Tombola","ab 12 Uhr"],go:"Zug bis Bad Endorf, Bus Richtung Eggstätt",q:""},
+ {r:"c",sc:"see",u:"https://urlaub-rimsting.de/wp-content/uploads/2026/02/2026Brosch_Veranstaltungen-Gastronomie-UrlaubsABC_0126.pdf",n:"Seefest Trachtenverein Rimsting",o:"Strandanlage Westernach, Rimsting",lk:"Rosenheim",t:1,km:63,b:117,d:"2027-06-27",dt:"So 27. Juni",aw:"Ausweich: So 4. Juli",
+  x:"Gemütliches Sonntagsfest am Westufer mit Musik, Trachten-Auftritten und Barbetrieb, ab dem frühen Nachmittag.",tags:["Seefest","Tracht","ab 14 Uhr"],go:"Zug bis Prien, Bus nach Rimsting",q:""}
 ];
 
 // Illustrationen: kleine SVG-Szenen je Festart
@@ -214,7 +229,7 @@ D.forEach((f,i)=>{f.id="f"+(i+1);f.no=i+1});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("wf27fav")||"[]"))}catch(e){}
 const save=()=>{try{localStorage.setItem("wf27fav",JSON.stringify([...fav]))}catch(e){}};
-let sort="beliebt",favOnly=false;
+let sort="beliebt",favOnly=false,reg="";
 const road=k=>Math.round(k*1.3/5)*5;
 
 document.getElementById("stats").innerHTML=
@@ -234,9 +249,9 @@ function card(f){
  </article>`;
 }
 function list(){
- let L=D.filter(f=>!favOnly||fav.has(f.id));
+ let L=D.filter(f=>(!favOnly||fav.has(f.id))&&(!reg||f.r===reg));
  const el=document.getElementById("list");
- if(!L.length){el.innerHTML=`<p class="empty">Noch keine Favoriten. Tippe auf ☆ bei einem Fest.</p>`;return}
+ if(!L.length){el.innerHTML=`<p class="empty">${favOnly?"Hier sind noch keine Favoriten. Tippe auf ☆ bei einem Fest.":"Keine Feste in dieser Auswahl."}</p>`;return}
  if(sort==="beliebt"){
   el.innerHTML=[3,2,1].map(t=>{const G=L.filter(f=>f.t===t).sort((a,b)=>a.km-b.km);if(!G.length)return"";
    return `<section class="tier"><header><h3 style="font-size:24px"><i class="dot" style="background:${TC[t]};width:14px;height:14px"></i>${TN[t]}</h3><p>${TD[t]}</p></header><div class="cards">${G.map(card).join("")}</div></section>`}).join("");
@@ -279,7 +294,8 @@ const ro=new ResizeObserver(drawMap);ro.observe(map);
 function render(){list();weeks()}
 document.addEventListener("click",e=>{
  const st=e.target.closest(".star");if(st){const id=st.dataset.id;fav.has(id)?fav.delete(id):fav.add(id);save();render();return}
- const sb=e.target.closest(".seg button");if(sb){sort=sb.dataset.s;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b===sb));list();return}
+ const rb=e.target.closest("#reg button");if(rb){reg=rb.dataset.r;document.querySelectorAll("#reg button").forEach(b=>b.setAttribute("aria-pressed",b===rb));list();return}
+ const sb=e.target.closest(".seg button[data-s]");if(sb){sort=sb.dataset.s;document.querySelectorAll(".seg button[data-s]").forEach(b=>b.setAttribute("aria-pressed",b===sb));list();return}
  if(e.target.closest("#favOnly")){favOnly=!favOnly;e.target.closest("#favOnly").setAttribute("aria-pressed",favOnly);render()}
 });
 render();
