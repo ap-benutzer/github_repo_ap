@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Waldfest-Sommer 2027 mit Alkohol für Julia rund um München</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herzlich, bayerisch-sommerlich, aber ein praktischer Planer
+   IDEA: ein Festkalender wie das Plakat am Vereinsheim, darunter eine Wanderkarte
+   PICTURE: schematische Karte mit München in der Mitte, Ringe 20–100 km, Festpunkte
+   COLOUR and TYPE: tiefes Tannengrün, Birkenweiß, Lampion-Rot; Bitter + Source Sans 3
+   LAYOUT: Kopf mit Nav, Karte+Legende, Fahrplan nach Wochenenden, Alle Feste nach Beliebtheit */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f7f2,#0f1a14);--ink:light-dark(#18241c,#e6ece4);--mute:light-dark(#57655b,#9fb0a4);
+--card:light-dark(#ffffff,#16241c);--line:light-dark(#dfe5dc,#253a2d);
+--wald:#1f4a33;--wald2:light-dark(#2e6b49,#5fa77b);--rot:#d4462a;--gold:light-dark(#b9821a,#e3b04b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Bitter,Georgia,serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:8px}
+h3{font-size:19px;font-weight:800}
+a{color:inherit}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:5;background:var(--wald);color:#fff}
+nav.top .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px max(5vw,16px)}
+nav.top b{font-family:Bitter,serif;font-size:18px;margin-right:auto}
+nav.top a{text-decoration:none;padding:8px 2px;opacity:.9}nav.top a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--wald);color:#fff;padding-top:clamp(20px,3vw,40px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{font-size:17px;max-width:60ch;color:#dbe8df}
+.stats{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px}
+.stats div{font-size:14px;color:#cfe0d4}.stats strong{display:block;font:800 30px Bitter,serif;color:#fff}
+.note{font-size:14px;background:rgba(255,255,255,.1);border-left:3px solid var(--rot);padding:10px 14px;margin-top:20px;border-radius:0 6px 6px 0}
+.mapbox{background:#163826;border-radius:14px;padding:12px}
+.fig{position:relative;aspect-ratio:1/1;max-height:560px;margin:auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#cfe0d4;padding:8px 4px 2px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.t3{background:var(--rot)}.t2{background:#e3b04b}.t1{background:#8fd3a8}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 22px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button,.btn{font:600 15px "Source Sans 3",sans-serif;border:0;background:transparent;color:var(--ink);padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--wald2);color:#fff}
+.btn{border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.btn[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--rot);outline-offset:2px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.wk h3{font-size:16px;color:var(--wald2);margin-bottom:8px}
+.wk a{display:flex;gap:8px;align-items:baseline;text-decoration:none;padding:5px 0;border-top:1px dashed var(--line)}
+.wk a:first-of-type{border-top:0}.wk a:hover span{text-decoration:underline}
+.wk small{margin-left:auto;color:var(--mute);white-space:nowrap}
+.tier{margin-top:34px}
+.tier>header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-bottom:3px solid var(--wald2);padding-bottom:8px;margin-bottom:16px}
+.tier>header p{margin:0;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px}
+.card:target{box-shadow:0 0 0 3px var(--rot)}
+.card .hd{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 15px Bitter,serif;color:#fff}
+.card .hd div{flex:1}.card .ort{color:var(--mute);font-size:14px}
+.star{flex:none;width:44px;height:44px;border:0;background:none;font-size:24px;cursor:pointer;color:var(--mute);line-height:1}
+.star[aria-pressed=true]{color:var(--gold)}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.facts span{font-size:13.5px;background:light-dark(#eef3ec,#1d3326);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.facts .km{background:var(--wald2);color:#fff;font-weight:700}
+.card p{margin:0}
+.card .go{font-size:14px;color:var(--mute)}
+.card .src{font-size:14px;font-weight:600;margin-top:auto;color:var(--wald2)}
+.card{overflow:hidden}.pic{margin:-18px -18px 4px;height:150px;background:#1f4a33}.pic svg{display:block;width:100%;height:100%}
+.empty{color:var(--mute);padding:20px 0}
+footer{background:var(--wald);color:#cfe0d4;font-size:14px}
+footer a{color:#fff}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}nav.top b{width:100%}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>Waldfest-Sommer 2027 für Julia</b><a href="#feste">Alle Feste</a><a href="#fahrplan">Wochenenden</a><a href="#karte">Karte</a></div></nav>
+
+<header class="hero band">
+ <div class="wrap grid">
+  <div>
+   <h1>Waldfest-Sommer 2027 mit Alkohol für Julia rund um München</h1>
+   <p>Blasmusik unter Buchen, Steckerlfisch, Bar-Hütten bis in die Früh: Hier sind die Wald- und Trachtenfeste im Münchner Umland, sortiert nach Beliebtheit, mit Fahrstrecke ab München und voraussichtlichem Termin. Prost, Julia!</p>
+   <div class="stats" id="stats"></div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band" id="feste"><div class="wrap">
+ <h2>Alle Feste im Überblick</h2>
+ <div class="controls">
+  <span class="seg" role="group" aria-label="Sortierung">
+   <button data-s="beliebt" aria-pressed="true">Nach Beliebtheit</button>
+   <button data-s="km" aria-pressed="false">Nach Entfernung</button>
+   <button data-s="datum" aria-pressed="false">Nach Datum</button>
+  </span>
+ </div>
+ <div class="note" style="margin:0 0 8px;background:light-dark(#eef3ec,#1d3326);color:var(--ink)"><strong>Termine 2027 sind Prognosen.</strong> Die Vereine veröffentlichen ihre Daten meist erst im Frühjahr. Die Angaben hier sind aus dem Rhythmus von 2026 abgeleitet (gleiches Wochenende). Bei Regen gibt es fast immer einen Ausweichtermin.</div>
+ <div id="list"></div>
+</div></section>
+
+<section class="band" id="fahrplan" style="padding-top:0"><div class="wrap">
+ <h2>Wochenend-Fahrplan</h2>
+ <p style="color:var(--mute);margin:0">Was ist wann? Antippen springt zum Fest. ★ markiert deine Favoriten.</p>
+ <div class="controls"><button class="btn" id="favOnly" aria-pressed="false">★ Nur Favoriten</button></div>
+ <div class="weeks" id="weeks"></div>
+</div></section>
+<section class="band" id="karte" style="background:var(--wald);color:#fff"><div class="wrap">
+ <h2>Wo liegt was?</h2>
+ <p style="color:#cfe0d4;margin:0 0 16px">München in der Mitte, die Feste als nummerierte Punkte. Antippen springt zum Fest.</p>
+ <div style="max-width:640px;margin:auto"><div class="mapbox">
+   <div class="fig"><svg id="map" role="img" aria-label="Schematische Karte: München in der Mitte, Ringe alle 25 km Fahrstrecke, Waldfeste als nummerierte Punkte"></svg></div>
+   <div class="legend"><span><i class="dot t3"></i>Kult &amp; Andrang</span><span><i class="dot t2"></i>Beliebt</span><span><i class="dot t1"></i>Geheimtipp</span><span>Ringe: ca. 25 / 50 / 75 / 100 / 125 km Fahrstrecke, Lage ungefähr</span></div>
+
+   
+  </div></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <p><strong>Wie die Beliebtheit eingestuft ist:</strong> Redaktionelle Einschätzung nach Größe, Festdauer, Bekanntheit über die Region hinaus und Aussagen der Tourismusseiten (z. B. „besonders beliebt“, „wichtigster Treffpunkt“). Offizielle Besucherzahlen veröffentlichen die meisten Vereine nicht.</p>
+ <p><strong>Entfernung:</strong> grob geschätzte Fahrstrecke ab Marienplatz. Für die genaue Route bitte einen Routenplaner nutzen.</p><p><strong>Bilder:</strong> gezeichnete Illustrationen der jeweiligen Festart, keine Originalfotos. Echte Fotos gibt es über den Link „Mehr &amp; Fotos“ bei jedem Fest.</p>
+ <p><strong>Quellen (Stand 1.12.2026):</strong> <a href="https://bachmair-weissach.com/kunst-kultur/waldfeste-und-seefeste/">Bachmair Weissach – Waldfeste Tegernsee 2026</a> · <a href="https://www.tegernsee.com/en/waldfeste">tegernsee.com – Waldfeste</a> · <a href="https://waldfest.de/">waldfest.de</a> · <a href="https://www.festivalsindeutschland.de/festival/waldfeste-tegernsee-saison">festivalsindeutschland.de</a>. Vor dem Besuch die Termine beim Verein oder der Tourist-Info prüfen.</p>
+</div></footer>
+
+<script>
+{
+const D=[
+ {sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachten-Waldfest der Hirschbergler",o:"Kreuth, am Fuß des Wallbergs",lk:"Miesbach",t:3,km:54,b:165,d:"2027-06-27",dt:"So 27. Juni",aw:"Ausweich: So 4. Juli",
+  x:"Das gesellschaftliche Ereignis der Tegernseer Saison: Hier trifft sich das ganze Tal, und wer sich lange nicht gesehen hat, sieht sich hier. Beginn schon am Vormittag, Tracht ist Pflicht im Herzen.",tags:["Tagesfest ab 10 Uhr","Tracht","Treffpunkt"],go:"BOB bis Tegernsee, weiter mit Bus Richtung Kreuth",q:"tegernsee.com nennt es den wichtigsten Treffpunkt der Saison"},
+ {sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest der Tegernseer Vereine",o:"Schmetterlingsgarten vor Schloss Tegernsee",lk:"Miesbach",t:3,km:49,b:164,d:"2027-07-16",dt:"Fr 16.–So 18. Juli",aw:"Ausweich: 23.–25. Juli",
+  x:"Drei Tage im wohl schönsten Festgelände am See. Freitag und Samstag geht's mit Partystimmung zu, der Sonntag ist gemütlich mit Blasmusik und Brotzeit.",tags:["3 Tage","Party Fr/Sa","Familie So"],go:"BOB bis Bahnhof Tegernsee, ca. 10 Min. zu Fuß",q:""},
+ {sc:"bar",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Ski-Club Rottach-Egern",o:"Waldfestplatz Lori-Feichta, Rottach-Egern",lk:"Miesbach",t:3,km:53,b:163,d:"2027-07-30",dt:"Fr 30.–Sa 31. Juli",aw:"Ausweich: 6./7. Aug.",
+  x:"Legendär für seine Bar unter freiem Himmel zwischen Bach und Bäumen; gefeiert wird oft bis in die frühen Morgenstunden. Gilt als eines der beliebtesten Feste am See.",tags:["Bar bis spät","Abendfest","Jung & Alt"],go:"BOB bis Tegernsee, Bus nach Rottach-Egern",q:""},
+ {sc:"bar",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest FC Real Kreuth",o:"Leonhardstoana Hof, Kreuth",lk:"Miesbach",t:3,km:55,b:167,d:"2027-06-11",dt:"Fr 11.–Sa 12. Juni",aw:"Ausweich: 18./19. Juni",
+  x:"Der Auftakt der Waldfest-Saison am Tegernsee. Tegernseer Bier, Live-Musik und bayerische Schmankerl, laut Tourismusseiten besonders beliebt.",tags:["Saisonauftakt","Live-Musik","Abendfest"],go:"BOB bis Tegernsee, Bus Richtung Kreuth/Achenpass",q:""},
+ {sc:"hang",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Ski-Club Ostin am Ödberg",o:"Skigebiet Oedberg, Gmund",lk:"Miesbach",t:3,km:46,b:162,d:"2027-08-05",dt:"Do 5.–Sa 7. Aug.",aw:"Ausweich: 8./9. Aug.",
+  x:"Der große Abschluss der Tegernseer Waldfestsaison: drei Tage am Skihang, wenn das ganze Tal noch einmal zusammenkommt.",tags:["Saisonfinale","3 Tage","Party"],go:"BOB bis Gmund, dann ca. 20 Min. zu Fuß",q:""},
+ {sc:"zelt",u:"https://www.festivalsindeutschland.de/festival/waldsommer-geretsried",n:"Waldsommer Geretsried",o:"Festplatz Jahnstraße, Geretsried",lk:"Bad Tölz-Wolfratshausen",t:3,km:31,b:-167,d:"2027-07-23",dt:"Fr 23. Juli–So 1. Aug.",aw:"",
+  x:"Kein klassisches Vereins-Waldfest, sondern ein zehntägiges Sommervolksfest seit 1949 mit Festzelt, Fahrgeschäften und Familientagen. Das nächstgelegene große Fest dieser Liste.",tags:["10 Tage","Festzelt","Fahrgeschäfte"],go:"S7 bis Wolfratshausen, Bus 374 bis Jahnstraße",q:""},
+ {sc:"zelt",u:"https://www.festivalsindeutschland.de/festival/waldfest-sc-schliersee",n:"Waldfest des SC Schliersee",o:"Waldfestplatz an der Seestraße, Schliersee",lk:"Miesbach",t:2,km:49,b:154,d:"2027-08-13",dt:"ca. Fr 13.–Mo 16. Aug.",aw:"rund um Mariä Himmelfahrt",
+  x:"Vier Festtage um den 15. August mit Festzug vom Bahnhof, beheiztem Festzelt und Biergarten. Ideal, wenn das Wetter mal nicht mitspielt.",tags:["4 Tage","Festzelt","Festzug"],go:"BRB bis Schliersee, Festzug startet am Bahnhof",q:""},
+ {sc:"bar",u:"https://waldfest.de/waldfest/waldfest-des-trachtenvereins-bad-wiessee/",n:"Waldfest Trachtenverein Bad Wiessee",o:"Kurpark Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-08-01",dt:"So 1. Aug.",aw:"Ausweich: So 8. Aug.",
+  x:"Start um 10 Uhr mit Messe, danach Waldfestprogramm mit Schießbuden und Glückshafen. Später wird an Bar- und Weinhütten bis in die Morgenstunden gefeiert.",tags:["Messe","Schießbude","Weinhütte"],go:"BOB bis Gmund, Bus nach Bad Wiessee",q:""},
+ {sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest TSV Bad Wiessee",o:"Kurpark Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-06-18",dt:"Fr 18.–Sa 19. Juni",aw:"Ausweich: 10./11. Juli",
+  x:"Sportverein-Waldfest mit Tanzboden und Tegernseer Bier, früh in der Saison und unkompliziert.",tags:["Tanzboden","Abendfest"],go:"BOB bis Gmund, Bus nach Bad Wiessee",q:""},
+ {sc:"hang",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Skiclub Bad Wiessee",o:"Waldfestplatz Abwinkl, Bad Wiessee",lk:"Miesbach",t:2,km:50,b:166,d:"2027-07-02",dt:"Ende Juni / Anfang Juli",aw:"",
+  x:"Mit Gebirgsgrill und Bergblick. 2026 nannten die Quellen unterschiedliche Termine (26./27. Juni bzw. 3./4. Juli), daher hier nur die ungefähre Lage im Kalender.",tags:["Gebirgsgrill","Bergblick"],go:"BOB bis Gmund, Bus nach Bad Wiessee",q:""},
+ {sc:"buchen",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Skiclub Kreuth",o:"Skiclub Kreuth, Kreuth",lk:"Miesbach",t:2,km:57,b:167,d:"2027-07-09",dt:"Fr 9.–Sa 10. Juli",aw:"Ausweich: Mitte Juli",
+  x:"Das Waldfest ganz im Süden des Tals, kurz vor den Bergen: Skiclub-Gemütlichkeit mit Blasmusik und Barbetrieb am Abend.",tags:["Abendfest","Bergnähe"],go:"BOB bis Tegernsee, Bus Richtung Kreuth",q:""},
+ {sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachtenwaldfest der Wallberger",o:"Waldfestplatz Lori-Feichta, Rottach-Egern",lk:"Miesbach",t:2,km:53,b:163,d:"2027-08-08",dt:"So 8. Aug.",aw:"Ausweich: 14./15. Aug.",
+  x:"Trachtenverein-Fest auf demselben Platz wie der Ski-Club: tagsüber Plattler, Blasmusik und Brotzeit, einer der letzten Termine des Sommers.",tags:["Tagesfest","Tracht","Plattler"],go:"BOB bis Tegernsee, Bus nach Rottach-Egern",q:""},
+ {sc:"tracht",u:"https://www.tegernsee.com/en/waldfeste",n:"Trachten-Waldfest der Leonhardstoana",o:"Trachtenverein D'Leonhardstoana, Kreuth",lk:"Miesbach",t:2,km:55,b:167,d:"2027-07-25",dt:"So 25. Juli",aw:"Ausweich: So 1. Aug.",
+  x:"Sonntagsfest des Kreuther Trachtenvereins, traditionell und familiär, mit Tanzeinlagen und bayerischer Musik.",tags:["Tagesfest","Tracht","Familie"],go:"BOB bis Tegernsee, Bus Richtung Kreuth",q:""},
+ {sc:"see",u:"https://www.tegernsee.com/en/waldfeste",n:"Waldfest Gebirgsschützen Tegernsee",o:"Gebirgsschützenhütte, Rottach-Egern",lk:"Miesbach",t:1,km:52,b:164,d:"2027-06-20",dt:"So 20. Juni",aw:"Ausweich: So 11. Juli",
+  x:"Beginnt mit einer Feldmesse um 10 Uhr, danach ein ruhiger, sehr traditioneller Festtag an der Schützenhütte. Weniger Trubel, viel Tracht.",tags:["Feldmesse","Tradition","ruhig"],go:"BOB bis Tegernsee, Bus nach Rottach-Egern",q:""},
+ {sc:"buchen",u:"https://www.festivalsindeutschland.de/festival/waldfest-schaftlach-piesenkam",n:"Waldfest Trachtenverein Schaftlach-Piesenkam",o:"Buchenwald beim Sportheim, Waakirchen-Schaftlach",lk:"Miesbach",t:1,km:40,b:169,d:"2027-07-31",dt:"Sa 31. Juli–So 1. Aug.",aw:"Ausweich: 7./8. Aug.",
+  x:"Ein urig-bayerisches Fest unter alten Buchen: Schuhplattler, Figurentänze und Goaßlschnalzer, dazu Brotzeit, Kaffee und Kuchen. Samstag ab 16 Uhr, Sonntag ab 12 Uhr.",tags:["Buchenwald","Goaßlschnalzer","Familie"],go:"BOB bis Bahnhof Schaftlach, kurzer Fußweg",q:""},
+ {sc:"tracht",u:"https://www.festivalsindeutschland.de/festival/grosses-waldfest-ruhpolding",n:"Großes Waldfest Ruhpolding",o:"Laubau bei Ruhpolding",lk:"Traunstein",t:1,km:92,b:119,d:"2027-06-19",dt:"Sa 19. Juni",aw:"",
+  x:"Über 100 Jahre Tradition des Trachtenvereins D'Rauschberger-Zell, mit Blasmusik, Trachtentänzen, Kinderprogramm und freiem Eintritt. Schon ein Tagesausflug, aber lohnend.",tags:["seit 1920","Tagesausflug","Familie"],go:"Zug bis Traunstein, weiter nach Ruhpolding",q:""}
+];
+
+// Illustrationen: kleine SVG-Szenen je Festart
+function scene(t,k){
+ const r=n=>{k=(k*9301+49297)%233280;return k/233280*n};
+ const night=t==="bar";
+ const sky=night?["#1b2a4a","#e07a4f"]:t==="see"?["#9fd0ec","#e9f4ee"]:["#b7dcef","#f3efd8"];
+ let s=`<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g${t}${k|0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="400" height="150" fill="url(#g${t}${k|0})"/>`;
+ if(night){for(let i=0;i<14;i++)s+=`<circle cx="${r(400)}" cy="${r(50)}" r="${.6+r(1)}" fill="#fff" opacity=".8"/>`}
+ else s+=`<circle cx="${320+r(50)}" cy="32" r="14" fill="#fff6c9"/>`;
+ // Berge
+ const m=night?"#2c3d5c":"#7f9bb0",m2=night?"#3a4f6e":"#a6bccb";
+ s+=`<path d="M0 95 L60 ${40+r(15)} L110 80 L170 ${30+r(15)} L240 85 L300 ${45+r(10)} L360 75 L400 ${55+r(10)} L400 150 L0 150Z" fill="${m2}"/>`;
+ s+=`<path d="M170 ${45} l14 12 l-28 0z M300 58 l10 9 l-20 0z" fill="#fff" opacity="${night?.3:.85}"/>`;
+ s+=`<path d="M0 110 L80 ${70+r(10)} L150 105 L230 ${65+r(10)} L320 100 L400 80 L400 150 L0 150Z" fill="${m}"/>`;
+ if(t==="see")s+=`<rect y="108" width="400" height="42" fill="#4f9cc4"/><path d="M20 120h40M120 132h60M260 118h50M330 138h40" stroke="#fff" opacity=".6"/><path d="M250 118 l30 0 l-6 6 l-18 0z" fill="#fff"/><path d="M265 118 v-16 l10 14z" fill="#fff"/>`;
+ else s+=`<rect y="112" width="400" height="38" fill="${night?"#1f3a2b":"#5f9a52"}"/>`;
+ if(t==="hang")s+=`<path d="M200 150 L330 70 L400 60 L400 150Z" fill="#7fb36a"/><path d="M335 68 L335 40 M335 40 L240 115" stroke="#444" stroke-width="1.5"/>`;
+ // Tannen
+ const tree=(x,y,h,c)=>`<path d="M${x} ${y-h} l${h*.32} ${h*.55} h-${h*.14} l${h*.22} ${h*.45} h-${h*.8} l${h*.22} -${h*.45} h-${h*.14}z" fill="${c}"/>`;
+ const fc=night?"#14281d":"#2d5e3f";
+ const n=t==="buchen"?0:9;for(let i=0;i<n;i++){const x=r(400);s+=tree(x,118+r(8),26+r(22),fc)}
+ if(t==="buchen"){for(let i=0;i<7;i++){const x=20+i*58+r(20);s+=`<rect x="${x-3}" y="70" width="6" height="55" fill="#8a7a66"/><ellipse cx="${x}" cy="${60+r(10)}" rx="${26+r(8)}" ry="${24+r(6)}" fill="${i%2?"#4f8a3c":"#3f7a33"}"/>`}
+  s+=`<rect x="150" y="104" width="100" height="6" fill="#7a5532"/><rect x="155" y="110" width="4" height="14" fill="#7a5532"/><rect x="241" y="110" width="4" height="14" fill="#7a5532"/>`}
+ // Lichterkette
+ if(t==="bar"||t==="buchen"||t==="tracht"){let p="M0 72 Q100 92 200 72 T400 72";s+=`<path d="${p}" stroke="#222" fill="none" opacity=".6"/>`;
+  for(let i=0;i<16;i++){const x=12+i*25,y=72+Math.sin(i/16*Math.PI*2)*-8+((i%8)<4?6:2);s+=`<circle cx="${x}" cy="${y+4}" r="4" fill="${["#ffd34d","#ff7b54","#fff1a8"][i%3]}"${night?' opacity=".95"':""}/>`}}
+ // Vordergrund
+ if(t==="bar"){s+=`<rect x="140" y="88" width="120" height="44" fill="#7a4b2a"/><path d="M130 90 L200 62 L270 90Z" fill="#5a3418"/><rect x="150" y="98" width="100" height="16" fill="#ffcf6b" opacity=".9"/><rect x="140" y="114" width="120" height="6" fill="#4a2a12"/>`;
+  for(const x of[175,200,225])s+=`<rect x="${x-5}" y="100" width="10" height="13" rx="2" fill="#f4b400"/><rect x="${x-5}" y="98" width="10" height="4" fill="#fff"/>`}
+ if(t==="zelt"){s+=`<path d="M110 128 L130 82 L200 64 L270 82 L290 128Z" fill="#fff"/><path d="M130 82 L200 64 L270 82" stroke="#2b6cb0" stroke-width="6" fill="none" stroke-dasharray="12 12"/><rect x="185" y="100" width="30" height="28" fill="#5a3418"/><path d="M200 64 v-16 l14 6 l-14 6" fill="#2b6cb0"/>`;
+  s+=`<circle cx="330" cy="82" r="30" fill="none" stroke="#c94a3a" stroke-width="3"/>`;for(let i=0;i<8;i++){const a=i/8*Math.PI*2;s+=`<line x1="330" y1="82" x2="${330+Math.cos(a)*30}" y2="${82+Math.sin(a)*30}" stroke="#c94a3a"/><rect x="${326+Math.cos(a)*30}" y="${80+Math.sin(a)*30}" width="8" height="7" fill="#ffd34d"/>`}s+=`<path d="M318 128 L330 82 L342 128" stroke="#555" fill="none" stroke-width="2"/>`}
+ if(t==="tracht"){s+=`<rect x="196" y="40" width="5" height="90" fill="#fff"/>`;for(let i=0;i<9;i++)s+=`<rect x="196" y="${44+i*9}" width="5" height="4" fill="#2b6cb0"/>`;
+  const fig=(x,dress)=>`<circle cx="${x}" cy="104" r="5" fill="#f1c9a5"/>`+(dress?`<path d="M${x-9} 132 L${x} 110 L${x+9} 132Z" fill="#c0392b"/><rect x="${x-4}" y="114" width="8" height="10" fill="#fff"/>`:`<rect x="${x-5}" y="110" width="10" height="12" fill="#fff"/><rect x="${x-5}" y="122" width="10" height="9" fill="#5a3a1a"/><path d="M${x-6} 100 h12 l-3 -5 h-6z" fill="#2d4a2d"/>`);
+  for(const [x,d] of[[150,1],[170,0],[232,1],[252,0]])s+=fig(x,d)}
+ if(t==="see"||t==="hang"){s+=`<rect x="70" y="${t==="see"?96:100}" width="44" height="18" fill="#fff"/><path d="M64 ${t==="see"?98:102} L92 ${t==="see"?82:86} L120 ${t==="see"?98:102}Z" fill="#2b6cb0"/>`;
+  s+=`<rect x="130" y="${t==="see"?102:106}" width="34" height="5" fill="#7a5532"/>`}
+ return s+`</svg>`;
+}
+const TN={3:"Kult & großer Andrang",2:"Beliebte Traditionsfeste",1:"Geheimtipps & urig"};
+const TD={3:"Die großen Treffpunkte der Saison. Früh kommen, sonst wird's eng.",2:"Gut besucht, aber entspannter. Hier stimmt die Mischung aus Musik, Bar und Brotzeit.",1:"Kleinere, sehr traditionelle Feste mit viel Brauchtum."};
+const TC={3:"var(--rot)",2:"#c99421",1:"#3f9a66"};
+D.forEach((f,i)=>{f.id="f"+(i+1);f.no=i+1});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("wf27fav")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("wf27fav",JSON.stringify([...fav]))}catch(e){}};
+let sort="beliebt",favOnly=false;
+const road=k=>Math.round(k*1.3/5)*5;
+
+document.getElementById("stats").innerHTML=
+ `<div><strong>${D.length}</strong>Feste</div><div><strong>${road(Math.min(...D.map(f=>f.km)))}–${road(Math.max(...D.map(f=>f.km)))} km</strong>Fahrstrecke</div><div><strong>Juni–Aug.</strong>Saison</div>`;
+
+function card(f){
+ return `<article class="card" id="${f.id}">
+  <div class="pic">${scene(f.sc,f.no)}</div>
+  <div class="hd"><span class="num" style="background:${TC[f.t]}">${f.no}</span>
+   <div><h3>${esc(f.n)}</h3><div class="ort">${esc(f.o)} · Lkr. ${esc(f.lk)}</div></div>
+   <button class="star" data-id="${f.id}" aria-pressed="${fav.has(f.id)}" aria-label="Als Favorit merken">${fav.has(f.id)?"★":"☆"}</button></div>
+  <div class="facts"><span class="km">ca. ${road(f.km)} km ab München</span><span>${esc(f.dt)} 2027*</span>${f.aw?`<span>${esc(f.aw)}</span>`:""}</div>
+  <p>${esc(f.x)}</p>
+  <div class="facts">${f.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+  <div class="go">🚆 ${esc(f.go)}</div>
+  <a class="src" href="${esc(f.u)}">Mehr &amp; Fotos →</a>
+ </article>`;
+}
+function list(){
+ let L=D.filter(f=>!favOnly||fav.has(f.id));
+ const el=document.getElementById("list");
+ if(!L.length){el.innerHTML=`<p class="empty">Noch keine Favoriten. Tippe auf ☆ bei einem Fest.</p>`;return}
+ if(sort==="beliebt"){
+  el.innerHTML=[3,2,1].map(t=>{const G=L.filter(f=>f.t===t).sort((a,b)=>a.km-b.km);if(!G.length)return"";
+   return `<section class="tier"><header><h3 style="font-size:24px"><i class="dot" style="background:${TC[t]};width:14px;height:14px"></i>${TN[t]}</h3><p>${TD[t]}</p></header><div class="cards">${G.map(card).join("")}</div></section>`}).join("");
+ }else{
+  L=[...L].sort(sort==="km"?(a,b)=>a.km-b.km:(a,b)=>a.d.localeCompare(b.d));
+  el.innerHTML=`<div class="cards" style="margin-top:20px">${L.map(card).join("")}</div>`;
+ }
+ el.insertAdjacentHTML("beforeend",`<p style="font-size:13px;color:var(--mute);margin-top:18px">* Voraussichtlicher Termin, abgeleitet aus 2026. Offizielle Termine 2027 folgen meist ab Frühjahr.</p>`);
+}
+function weeks(){
+ const W={};
+ D.filter(f=>!favOnly||fav.has(f.id)).forEach(f=>{
+  const dt=new Date(f.d+"T12:00:00");const day=(dt.getDay()+6)%7;const mon=new Date(dt);mon.setDate(dt.getDate()-day);
+  const k=mon.toISOString().slice(0,10);(W[k]=W[k]||[]).push(f)});
+ const K=Object.keys(W).sort();const el=document.getElementById("weeks");
+ if(!K.length){el.innerHTML=`<p class="empty">Noch keine Favoriten markiert.</p>`;return}
+ const fmt=d=>d.toLocaleDateString("de-DE",{day:"numeric",month:"short"});
+ el.innerHTML=K.map(k=>{const m=new Date(k+"T12:00:00"),fr=new Date(m),so=new Date(m);fr.setDate(m.getDate()+4);so.setDate(m.getDate()+6);
+  return `<div class="wk"><h3>Wochenende ${fmt(fr)}–${fmt(so)}</h3>${W[k].sort((a,b)=>b.t-a.t).map(f=>
+   `<a href="#${f.id}"><i class="dot" style="background:${TC[f.t]}"></i><span>${esc(f.n)}</span><small>ca. ${road(f.km)} km</small></a>`).join("")}</div>`}).join("");
+}
+const map=document.getElementById("map");
+function drawMap(){
+ const W=map.clientWidth,H=map.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-14,sc=R/105;
+ let s="";
+ [25,50,75,100,125].forEach((r,i)=>{const rr=r/1.3*sc;s+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="rgba(255,255,255,${i%2?0.24:0.14})" stroke-dasharray="${i%2?"0":"3 5"}"/>`;
+  s+=`<text x="${cx+4}" y="${cy-rr-4}" fill="rgba(255,255,255,.55)" font-size="11">${r} km</text>`});
+ s+=`<text x="${cx}" y="${cy+R+6}" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="11">S</text>`;
+ s+=`<path d="M${cx-60} ${cy+R*.86} q60 -22 120 0" stroke="rgba(255,255,255,.18)" fill="none"/><text x="${cx}" y="${cy+R*.9}" text-anchor="middle" fill="rgba(255,255,255,.35)" font-size="11">Alpen</text>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="9" fill="#fff"/><text x="${cx+14}" y="${cy+5}" fill="#fff" font-weight="700" font-size="14">München</text>`;
+ // Feste im Süden liegen dicht: Punkte leicht auffächern
+ const used=[];
+ D.forEach(f=>{const a=(f.b-90)*Math.PI/180;let x=cx+Math.cos(a)*f.km*sc,y=cy+Math.sin(a)*f.km*sc;
+  let n=0;while(used.some(p=>Math.hypot(p[0]-x,p[1]-y)<22)&&n<40){const t=n*0.9;x+=Math.cos(t)*7;y+=Math.sin(t)*4;n++}
+  used.push([x,y]);
+  s+=`<a href="#${f.id}"><circle cx="${x}" cy="${y}" r="11" fill="${TC[f.t]}" stroke="#163826" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">${f.no}</text><title>${esc(f.n)} · ca. ${road(f.km)} km</title></a>`});
+ map.innerHTML=s;
+}
+const ro=new ResizeObserver(drawMap);ro.observe(map);
+function render(){list();weeks()}
+document.addEventListener("click",e=>{
+ const st=e.target.closest(".star");if(st){const id=st.dataset.id;fav.has(id)?fav.delete(id):fav.add(id);save();render();return}
+ const sb=e.target.closest(".seg button");if(sb){sort=sb.dataset.s;document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b===sb));list();return}
+ if(e.target.closest("#favOnly")){favOnly=!favOnly;e.target.closest("#favOnly").setAttribute("aria-pressed",favOnly);render()}
+});
+render();
+}
+</script>
+</body>
+</html>
