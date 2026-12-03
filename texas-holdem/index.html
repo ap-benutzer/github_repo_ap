@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Texas Hold'em für Anfänger – Regeln einfach erklärt</title>
+<meta name="description" content="Texas Hold'em Spielregeln für Anfänger: Ablauf, Handwerte, Setzrunden und ausführliche Beispielrunden – übersichtlich erklärt.">
+<style>
+  :root{
+    --felt:#0f5132; --felt-dark:#0a3a24; --felt-light:#1a6b45;
+    --gold:#d4a72c; --cream:#fbf8f1; --ink:#1d1d1f; --muted:#5b5b60;
+    --red:#c62828; --line:#e4dfd2; --card:#ffffff; --tip:#fff7df; --warn:#fdecea; --ok:#e8f5ec;
+    --radius:14px; --shadow:0 4px 18px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;font-size:17px}
+  a{color:var(--felt)}
+  /* Navigation */
+  nav.top{position:sticky;top:0;z-index:50;background:var(--felt-dark);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  nav.top .inner{max-width:1100px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 18px;overflow-x:auto;white-space:nowrap}
+  nav.top .brand{font-weight:800;margin-right:14px;color:var(--gold);text-decoration:none}
+  nav.top a.l{color:#e9f3ee;text-decoration:none;font-size:.92rem;padding:6px 10px;border-radius:999px}
+  nav.top a.l:hover{background:rgba(255,255,255,.12)}
+  /* Hero */
+  header.hero{background:radial-gradient(ellipse at center,var(--felt-light) 0%,var(--felt) 55%,var(--felt-dark) 100%);color:#fff;padding:70px 18px 80px;text-align:center}
+  header.hero h1{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 10px;letter-spacing:-.5px}
+  header.hero p{max-width:680px;margin:0 auto 26px;font-size:1.12rem;color:#dcefe4}
+  .hero-cards{display:flex;justify-content:center;gap:10px;margin-bottom:26px}
+  .btn{display:inline-block;background:var(--gold);color:#1d1d1f;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;margin:4px}
+  .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5)}
+  main{max-width:1000px;margin:auto;padding:10px 18px 60px}
+  section{padding:46px 0 10px;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{font-size:1.85rem;margin:0 0 6px;color:var(--felt-dark)}
+  h2 .num{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--felt);color:#fff;font-size:1.05rem;margin-right:10px;vertical-align:middle}
+  h3{font-size:1.25rem;margin:28px 0 8px;color:var(--felt-dark)}
+  .lead{color:var(--muted);font-size:1.07rem;margin-top:0}
+  /* Spielkarten */
+  .c{display:inline-flex;flex-direction:column;justify-content:space-between;width:42px;height:58px;background:#fff;border:1px solid #cfcfcf;border-radius:6px;padding:3px 5px;font-weight:800;font-size:15px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,.18);vertical-align:middle;margin:2px;color:#111;font-family:Georgia,serif}
+  .c .s{font-size:19px;align-self:flex-end}
+  .c.r{color:var(--red)}
+  .c.big{width:62px;height:86px;font-size:22px;padding:5px 7px;border-radius:8px}
+  .c.big .s{font-size:30px}
+  .c.back{background:repeating-linear-gradient(45deg,#8b1e1e 0 6px,#a83232 6px 12px);border:3px solid #fff}
+  .c.dim{opacity:.35}
+  .cards{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px}
+  /* Boxen */
+  .box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:16px 0;box-shadow:var(--shadow)}
+  .tip{background:var(--tip);border-left:5px solid var(--gold)}
+  .warn{background:var(--warn);border-left:5px solid var(--red)}
+  .ok{background:var(--ok);border-left:5px solid var(--felt)}
+  .box strong.t{display:block;margin-bottom:4px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  /* Ablauf-Timeline */
+  .steps{counter-reset:st;list-style:none;padding:0;margin:18px 0}
+  .steps li{position:relative;padding:14px 16px 14px 64px;margin-bottom:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+  .steps li::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-weight:800}
+  /* Handwerte */
+  .rank{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin-bottom:10px}
+  .rank .pos{font-size:1.5rem;font-weight:800;color:var(--gold);text-align:center}
+  .rank h4{margin:0;font-size:1.08rem}
+  .rank p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+  @media (max-width:700px){.rank{grid-template-columns:40px 1fr}.rank .cards{grid-column:1/-1}}
+  /* Tisch */
+  .table-wrap{display:flex;justify-content:center;margin:20px 0}
+  .ptable{position:relative;width:min(560px,100%);aspect-ratio:2/1.15;background:radial-gradient(ellipse,var(--felt-light),var(--felt) 70%);border:12px solid #6b3f1d;border-radius:200px;box-shadow:inset 0 0 30px rgba(0,0,0,.4),var(--shadow)}
+  .seat{position:absolute;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:6px 10px;font-size:.82rem;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3);min-width:92px;line-height:1.3}
+  .seat b{display:block;font-size:.9rem}
+  .chip{display:inline-block;font-size:.7rem;font-weight:800;padding:1px 6px;border-radius:999px;margin-top:2px}
+  .chip.d{background:#fff;border:2px solid #111}
+  .chip.sb{background:#1e88e5;color:#fff}
+  .chip.bb{background:#e53935;color:#fff}
+  .center-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#d5ecdf;font-size:.85rem;text-align:center}
+  /* Tabellen */
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);margin:14px 0;font-size:.96rem}
+  th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--felt);color:#fff;font-weight:600}
+  tr:last-child td{border-bottom:none}
+  /* Beispielrunden */
+  .example{background:#fff;border:2px solid var(--felt);border-radius:18px;margin:26px 0;overflow:hidden;box-shadow:var(--shadow)}
+  .example>.head{background:var(--felt);color:#fff;padding:16px 20px}
+  .example>.head h3{color:#fff;margin:0}
+  .example>.head p{margin:4px 0 0;color:#d5ecdf;font-size:.95rem}
+  .example .body{padding:6px 20px 20px}
+  .street{border-left:4px solid var(--gold);padding:4px 0 4px 16px;margin:20px 0}
+  .street h4{margin:0 0 6px;font-size:1.1rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag{font-size:.75rem;background:var(--felt);color:#fff;padding:2px 9px;border-radius:999px;font-weight:600}
+  .pot{display:inline-block;background:var(--gold);color:#111;font-weight:800;padding:3px 12px;border-radius:999px;font-size:.9rem}
+  .act{list-style:none;padding:0;margin:8px 0}
+  .act li{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .act li:last-child{border-bottom:none}
+  .who{font-weight:700;display:inline-block;min-width:68px}
+  .why{display:block;color:var(--muted);font-size:.92rem;margin-left:68px}
+  @media (max-width:600px){.why{margin-left:0}}
+  .board{background:var(--felt);border-radius:12px;padding:10px 14px;display:inline-flex;gap:4px;margin:6px 0}
+  .players{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0}
+  .player{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .player .n{font-weight:700}
+  .player small{color:var(--muted);display:block}
+  /* Quiz */
+  details{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin:12px 0;box-shadow:var(--shadow)}
+  details summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸ ";color:var(--gold)}
+  details[open] summary::before{content:"▾ "}
+  details .ans{padding:0 18px 16px;border-top:1px solid var(--line)}
+  dl.gloss{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 18px;background:#fff;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+  dl.gloss dt{font-weight:700;color:var(--felt-dark)}
+  dl.gloss dd{margin:0}
+  @media (max-width:600px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:8px}}
+  footer{background:var(--felt-dark);color:#cfe3d7;text-align:center;padding:30px 18px;font-size:.9rem}
+  .totop{position:fixed;right:18px;bottom:18px;background:var(--gold);color:#111;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;text-decoration:none;font-weight:800;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="inner">
+  <a class="brand" href="#top">♠ Hold'em-Schule</a>
+  <a class="l" href="#ziel">Ziel</a>
+  <a class="l" href="#tisch">Tisch &amp; Blinds</a>
+  <a class="l" href="#ablauf">Ablauf</a>
+  <a class="l" href="#aktionen">Aktionen</a>
+  <a class="l" href="#haende">Handwerte</a>
+  <a class="l" href="#showdown">Showdown</a>
+  <a class="l" href="#beispiele">Beispielrunden</a>
+  <a class="l" href="#quiz">Quiz</a>
+  <a class="l" href="#tipps">Tipps</a>
+  <a class="l" href="#glossar">Glossar</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="hero-cards">
+    <span class="c big">A<span class="s">♠</span></span>
+    <span class="c big r">K<span class="s">♥</span></span>
+    <span class="c big back"></span>
+  </div>
+  <h1>Texas Hold'em für Anfänger</h1>
+  <p>Alle Regeln Schritt für Schritt erklärt – vom Austeilen bis zum Showdown. Mit Handwert-Rangliste, typischen Fehlern und drei komplett durchgespielten Beispielrunden.</p>
+  <a class="btn" href="#ziel">Los geht's</a>
+  <a class="btn ghost" href="#beispiele">Direkt zu den Beispielen</a>
+</header>
+
+<main>
+
+<!-- 1 ZIEL -->
+<section id="ziel">
+  <h2><span class="num">1</span>Worum geht es?</h2>
+  <p class="lead">Texas Hold'em ist die weltweit beliebteste Poker-Variante. Gespielt wird mit einem normalen 52-Karten-Deck (ohne Joker) und mit 2 bis 10 Spielern.</p>
+  <div class="grid g2">
+    <div class="box ok">
+      <strong class="t">🎯 Das Ziel</strong>
+      Du willst den <b>Pot</b> gewinnen – also alle Chips, die in einer Runde gesetzt wurden. Dafür gibt es genau zwei Wege:
+      <ol>
+        <li>Du hast beim <b>Showdown</b> (Aufdecken am Ende) die beste Hand.</li>
+        <li>Alle anderen Spieler <b>geben auf</b>, bevor es zum Showdown kommt – dann gewinnst du, ohne deine Karten zu zeigen.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <strong class="t">🃏 Das Grundprinzip in einem Satz</strong>
+      Jeder bekommt <b>2 verdeckte Karten</b> (nur für dich), in der Tischmitte werden nach und nach <b>5 offene Gemeinschaftskarten</b> aufgedeckt (für alle). Aus diesen <b>7 Karten</b> bildest du die <b>beste Kombination aus 5 Karten</b>.
+      <div style="margin-top:12px">
+        <div><small>Deine Karten:</small><br><span class="c">A<span class="s">♠</span></span><span class="c r">K<span class="s">♥</span></span></div>
+        <div style="margin-top:6px"><small>Gemeinschaftskarten (Board):</small><br>
+          <span class="board"><span class="c r">K<span class="s">♦</span></span><span class="c">7<span class="s">♣</span></span><span class="c">2<span class="s">♠</span></span><span class="c r">J<span class="s">♥</span></span><span class="c">4<span class="s">♣</span></span></span>
+        </div>
+        <small>→ Deine beste Hand: <b>Ein Paar Könige</b> mit Ass, Bube, 7 als Beikarten.</small>
+      </div>
+    </div>
+  </div>
+  <div class="box tip"><strong class="t">💡 Wichtig für Anfänger</strong>Du musst deine beiden eigenen Karten <b>nicht</b> benutzen. Die besten 5 aus 7 zählen – egal, ob 2, 1 oder 0 davon aus deiner Hand stammen.</div>
+</section>
+
+<!-- 2 TISCH -->
+<section id="tisch">
+  <h2><span class="num">2</span>Der Tisch: Dealer, Blinds &amp; Positionen</h2>
+  <p class="lead">Bevor eine Karte fällt, gibt es zwei Pflichteinsätze – damit in jedem Pot schon etwas liegt, um das sich das Spielen lohnt.</p>
+
+  <div class="table-wrap">
+    <div class="ptable">
+      <div class="seat" style="left:50%;top:2%"><b>Anna</b><span class="chip d">D</span> Dealer-Button</div>
+      <div class="seat" style="left:94%;top:45%"><b>Ben</b><span class="chip sb">SB</span> Small Blind</div>
+      <div class="seat" style="left:50%;top:98%"><b>Clara</b><span class="chip bb">BB</span> Big Blind</div>
+      <div class="seat" style="left:6%;top:45%"><b>David</b>„Under the Gun“<br>spricht preflop zuerst</div>
+      <div class="center-label">Es wird <b>im Uhrzeigersinn</b> gespielt ↻</div>
+    </div>
+  </div>
+
+  <div class="grid g3">
+    <div class="box"><strong class="t"><span class="chip d">D</span> Dealer-Button</strong>Eine Scheibe markiert, wer in dieser Runde (symbolisch) gibt. Der Button wandert nach jeder Hand <b>einen Platz nach links</b>. Der Spieler am Button handelt nach dem Flop als <b>Letzter</b> – das ist die beste Position.</div>
+    <div class="box"><strong class="t"><span class="chip sb">SB</span> Small Blind</strong>Der Spieler links vom Button setzt vor dem Austeilen den <b>kleinen Pflichteinsatz</b>, z. B. 1 Chip.</div>
+    <div class="box"><strong class="t"><span class="chip bb">BB</span> Big Blind</strong>Der nächste Spieler setzt den <b>großen Pflichteinsatz</b>, meist das Doppelte, z. B. 2 Chips. Das ist auch der <b>Mindesteinsatz</b> in dieser Runde.</div>
+  </div>
+
+  <div class="box tip"><strong class="t">💡 Warum Position so wichtig ist</strong>Wer später dran ist, hat bereits gesehen, was die anderen gemacht haben. Das ist ein großer Informationsvorteil. Darum gilt: Am Button darfst du mehr Hände spielen, ganz vorne (Under the Gun) solltest du vorsichtig sein.</div>
+  <div class="box"><strong class="t">👥 Sonderfall Heads-up (nur 2 Spieler)</strong>Der Spieler am Button ist gleichzeitig Small Blind und spricht <b>vor</b> dem Flop zuerst, <b>nach</b> dem Flop aber zuletzt.</div>
+</section>
+
+<!-- 3 ABLAUF -->
+<section id="ablauf">
+  <h2><span class="num">3</span>Ablauf einer Spielrunde</h2>
+  <p class="lead">Eine Hand besteht aus bis zu <b>vier Setzrunden</b>. Endet eine davon so, dass nur noch ein Spieler übrig ist, gewinnt dieser sofort.</p>
+
+  <ol class="steps">
+    <li><b>Blinds setzen &amp; Karten austeilen</b><br>Small und Big Blind legen ihre Pflichteinsätze. Dann bekommt jeder Spieler <b>2 verdeckte Karten</b> („Hole Cards“) <span class="c back" style="width:26px;height:36px"></span><span class="c back" style="width:26px;height:36px"></span></li>
+    <li><b>Preflop</b> – 1. Setzrunde<br>Der Spieler <b>links vom Big Blind</b> beginnt. Jeder muss mindestens den Big Blind mitgehen (callen), erhöhen oder aussteigen. Der Big Blind spricht zuletzt und darf checken, wenn niemand erhöht hat.</li>
+    <li><b>Flop</b> – 3 Gemeinschaftskarten + 2. Setzrunde<br>
+      <span class="board"><span class="c r">K<span class="s">♥</span></span><span class="c r">9<span class="s">♦</span></span><span class="c">4<span class="s">♣</span></span><span class="c back"></span><span class="c back"></span></span><br>
+      Ab jetzt beginnt immer der <b>erste noch aktive Spieler links vom Button</b>.</li>
+    <li><b>Turn</b> – 4. Gemeinschaftskarte + 3. Setzrunde<br>
+      <span class="board"><span class="c r">K<span class="s">♥</span></span><span class="c r">9<span class="s">♦</span></span><span class="c">4<span class="s">♣</span></span><span class="c">2<span class="s">♠</span></span><span class="c back"></span></span></li>
+    <li><b>River</b> – 5. Gemeinschaftskarte + 4. (letzte) Setzrunde<br>
+      <span class="board"><span class="c r">K<span class="s">♥</span></span><span class="c r">9<span class="s">♦</span></span><span class="c">4<span class="s">♣</span></span><span class="c">2<span class="s">♠</span></span><span class="c">5<span class="s">♣</span></span></span></li>
+    <li><b>Showdown</b><br>Sind nach dem River noch mindestens zwei Spieler dabei, werden die Karten aufgedeckt. Die beste 5-Karten-Hand gewinnt den Pot.</li>
+  </ol>
+
+  <div class="box"><strong class="t">🔄 Wann ist eine Setzrunde vorbei?</strong>Eine Setzrunde endet, wenn <b>alle verbliebenen Spieler gleich viel gesetzt</b> haben (oder alle gecheckt haben) und jeder nach dem letzten Einsatz bzw. der letzten Erhöhung die Chance hatte zu reagieren.</div>
+  <div class="box"><strong class="t">🔥 „Burn Card“</strong>Im echten Spiel legt der Geber vor Flop, Turn und River jeweils die oberste Karte verdeckt weg. Das verhindert Schummeln – für deine Entscheidungen spielt es keine Rolle.</div>
+</section>
+
+<!-- 4 AKTIONEN -->
+<section id="aktionen">
+  <h2><span class="num">4</span>Deine Möglichkeiten: Die Aktionen</h2>
+  <p class="lead">Wenn du an der Reihe bist, hängt es davon ab, ob in dieser Setzrunde schon jemand gesetzt hat.</p>
+
+  <div class="grid g2">
+    <div class="box ok">
+      <strong class="t">Noch niemand hat gesetzt:</strong>
+      <ul>
+        <li><b>Check</b> (schieben) – du setzt nichts und gibst das Wort weiter. Du bleibst im Spiel.</li>
+        <li><b>Bet</b> (setzen) – du setzt als Erster Chips, mindestens in Höhe des Big Blinds.</li>
+        <li><b>Fold</b> (aussteigen) – erlaubt, aber unnötig, weil Check kostenlos ist.</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <strong class="t">Jemand hat bereits gesetzt:</strong>
+      <ul>
+        <li><b>Call</b> (mitgehen) – du setzt denselben Betrag.</li>
+        <li><b>Raise</b> (erhöhen) – du setzt mehr. Die Erhöhung muss mindestens so groß sein wie der vorherige Einsatz bzw. die vorherige Erhöhung.</li>
+        <li><b>Fold</b> (aussteigen) – du legst deine Karten ab und verlierst alles, was du in dieser Hand bereits gesetzt hast.</li>
+      </ul>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Aktion</th><th>Beispiel</th></tr>
+    <tr><td><b>Check</b></td><td>Nach dem Flop hat noch keiner gesetzt. Du klopfst auf den Tisch: „Check.“</td></tr>
+    <tr><td><b>Bet</b></td><td>Du sagst „Ich setze 10“ und schiebst 10 Chips nach vorne.</td></tr>
+    <tr><td><b>Call</b></td><td>Jemand setzt 10, du legst ebenfalls 10 dazu.</td></tr>
+    <tr><td><b>Raise</b></td><td>Jemand setzt 10, du erhöhst <b>auf</b> 25 (also 15 mehr). Eine erneute Erhöhung müsste dann mindestens auf 40 gehen.</td></tr>
+    <tr><td><b>Fold</b></td><td>Deine Karten passen nicht, du legst sie verdeckt ab.</td></tr>
+    <tr><td><b>All-in</b></td><td>Du setzt alle deine restlichen Chips. Hast du weniger als nötig, darfst du trotzdem mit allem mitgehen.</td></tr>
+  </table>
+
+  <div class="box tip"><strong class="t">💡 Gängige Variante: No-Limit</strong>Fast überall wird <b>No-Limit Hold'em</b> gespielt: Du darfst jederzeit beliebig viel setzen – bis zu all deinen Chips. Diese Seite erklärt No-Limit.</div>
+  <div class="box warn"><strong class="t">⚠️ Häufiger Anfängerfehler: „String Bet“</strong>Sag deine Aktion laut an <b>oder</b> schiebe alle Chips in einer Bewegung nach vorne. Wer erst mitgeht und dann nachträglich weitere Chips nachschiebt, macht einen ungültigen Zug – es zählt dann meist nur der Call.</div>
+</section>
+
+<!-- 5 HANDWERTE -->
+<section id="haende">
+  <h2><span class="num">5</span>Die Handwerte – von stark nach schwach</h2>
+  <p class="lead">Diese Rangliste solltest du auswendig kennen. Kartenwerte von hoch nach niedrig: <b>A, K, Q (Dame), J (Bube), 10, 9, 8, 7, 6, 5, 4, 3, 2</b>. Alle vier Farben (♠ ♥ ♦ ♣) sind gleich viel wert.</p>
+
+  <div class="rank"><div class="pos">1</div><div><h4>Royal Flush</h4><p>A, K, Q, J, 10 in derselben Farbe. Die beste Hand überhaupt.</p></div>
+    <div class="cards"><span class="c r">A<span class="s">♥</span></span><span class="c r">K<span class="s">♥</span></span><span class="c r">Q<span class="s">♥</span></span><span class="c r">J<span class="s">♥</span></span><span class="c r">10<span class="s">♥</span></span></div></div>
+  <div class="rank"><div class="pos">2</div><div><h4>Straight Flush</h4><p>Fünf Karten in Reihenfolge und in derselben Farbe.</p></div>
+    <div class="cards"><span class="c">9<span class="s">♠</span></span><span class="c">8<span class="s">♠</span></span><span class="c">7<span class="s">♠</span></span><span class="c">6<span class="s">♠</span></span><span class="c">5<span class="s">♠</span></span></div></div>
+  <div class="rank"><div class="pos">3</div><div><h4>Vierling (Four of a Kind)</h4><p>Vier Karten desselben Werts.</p></div>
+    <div class="cards"><span class="c">Q<span class="s">♣</span></span><span class="c r">Q<span class="s">♦</span></span><span class="c r">Q<span class="s">♥</span></span><span class="c">Q<span class="s">♠</span></span><span class="c dim">3<span class="s">♣</span></span></div></div>
+  <div class="rank"><div class="pos">4</div><div><h4>Full House</h4><p>Ein Drilling plus ein Paar. Bei zwei Full Houses entscheidet zuerst der Drilling.</p></div>
+    <div class="cards"><span class="c">8<span class="s">♣</span></span><span class="c r">8<span class="s">♥</span></span><span class="c r">8<span class="s">♦</span></span><span class="c">K<span class="s">♠</span></span><span class="c r">K<span class="s">♥</span></span></div></div>
+  <div class="rank"><div class="pos">5</div><div><h4>Flush</h4><p>Fünf Karten derselben Farbe, egal welche Werte. Die höchste Karte entscheidet bei Gleichstand.</p></div>
+    <div class="cards"><span class="c r">A<span class="s">♦</span></span><span class="c r">J<span class="s">♦</span></span><span class="c r">8<span class="s">♦</span></span><span class="c r">4<span class="s">♦</span></span><span class="c r">2<span class="s">♦</span></span></div></div>
+  <div class="rank"><div class="pos">6</div><div><h4>Straße (Straight)</h4><p>Fünf Karten in direkter Reihenfolge, Farben gemischt. Das Ass zählt hoch (A-K-Q-J-10) <b>oder</b> niedrig (5-4-3-2-A), aber nicht „um die Ecke“ (K-A-2 geht nicht).</p></div>
+    <div class="cards"><span class="c">10<span class="s">♣</span></span><span class="c r">9<span class="s">♥</span></span><span class="c">8<span class="s">♠</span></span><span class="c r">7<span class="s">♦</span></span><span class="c">6<span class="s">♣</span></span></div></div>
+  <div class="rank"><div class="pos">7</div><div><h4>Drilling (Three of a Kind)</h4><p>Drei Karten desselben Werts.</p></div>
+    <div class="cards"><span class="c">7<span class="s">♠</span></span><span class="c r">7<span class="s">♥</span></span><span class="c">7<span class="s">♣</span></span><span class="c dim">K<span class="s">♦</span></span><span class="c dim">2<span class="s">♠</span></span></div></div>
+  <div class="rank"><div class="pos">8</div><div><h4>Zwei Paare (Two Pair)</h4><p>Zwei verschiedene Paare. Erst entscheidet das höhere Paar, dann das zweite, dann die Beikarte.</p></div>
+    <div class="cards"><span class="c">J<span class="s">♣</span></span><span class="c r">J<span class="s">♦</span></span><span class="c">4<span class="s">♠</span></span><span class="c r">4<span class="s">♥</span></span><span class="c dim">A<span class="s">♣</span></span></div></div>
+  <div class="rank"><div class="pos">9</div><div><h4>Ein Paar (One Pair)</h4><p>Zwei Karten desselben Werts.</p></div>
+    <div class="cards"><span class="c">10<span class="s">♠</span></span><span class="c r">10<span class="s">♥</span></span><span class="c dim">K<span class="s">♣</span></span><span class="c dim">6<span class="s">♦</span></span><span class="c dim">3<span class="s">♠</span></span></div></div>
+  <div class="rank"><div class="pos">10</div><div><h4>Höchste Karte (High Card)</h4><p>Nichts von alledem. Es zählt die höchste Karte, dann die zweithöchste usw.</p></div>
+    <div class="cards"><span class="c">A<span class="s">♣</span></span><span class="c r">J<span class="s">♦</span></span><span class="c">8<span class="s">♠</span></span><span class="c r">5<span class="s">♥</span></span><span class="c">3<span class="s">♣</span></span></div></div>
+
+  <div class="box tip"><strong class="t">💡 Eselsbrücke</strong>Je seltener eine Kombination ist, desto mehr ist sie wert. Darum schlägt ein Flush eine Straße und ein Full House einen Flush.</div>
+</section>
+
+<!-- 6 SHOWDOWN -->
+<section id="showdown">
+  <h2><span class="num">6</span>Showdown: Wer gewinnt bei Gleichstand?</h2>
+  <p class="lead">Viele Anfängerfragen drehen sich um knappe Duelle. Diese Regeln klären fast alles.</p>
+
+  <h3>Der Kicker (Beikarte)</h3>
+  <p>Haben zwei Spieler dieselbe Kombination, entscheiden die <b>übrigen Karten der 5er-Hand</b> – die sogenannten Kicker.</p>
+  <div class="box">
+    <div>Board: <span class="board"><span class="c">A<span class="s">♣</span></span><span class="c r">10<span class="s">♦</span></span><span class="c">7<span class="s">♠</span></span><span class="c r">7<span class="s">♥</span></span><span class="c">2<span class="s">♣</span></span></span></div>
+    <div class="players">
+      <div class="player"><span class="n">Erik</span> <span class="c r">A<span class="s">♦</span></span><span class="c">Q<span class="s">♠</span></span><small>A-A-7-7 + <b>Dame</b> → gewinnt ✅</small></div>
+      <div class="player"><span class="n">Fiona</span> <span class="c r">A<span class="s">♥</span></span><span class="c r">J<span class="s">♦</span></span><small>A-A-7-7 + Bube → verliert</small></div>
+    </div>
+    Beide haben Zwei Paare (Asse und Siebener). Die fünfte Karte entscheidet: Dame schlägt Bube.
+  </div>
+
+  <h3>Split Pot (geteilter Pot)</h3>
+  <p>Sind die besten 5 Karten exakt gleich viel wert, wird der Pot <b>geteilt</b>. Die Farbe entscheidet nie.</p>
+  <div class="box">
+    <div>Board: <span class="board"><span class="c">5<span class="s">♠</span></span><span class="c r">6<span class="s">♦</span></span><span class="c">7<span class="s">♣</span></span><span class="c r">8<span class="s">♥</span></span><span class="c">9<span class="s">♠</span></span></span></div>
+    <div class="players">
+      <div class="player"><span class="n">Greta</span> <span class="c">K<span class="s">♣</span></span><span class="c r">2<span class="s">♦</span></span><small>spielt die Straße vom Board (5–9)</small></div>
+      <div class="player"><span class="n">Hannes</span> <span class="c r">Q<span class="s">♥</span></span><span class="c">3<span class="s">♣</span></span><small>spielt ebenfalls die Straße 5–9</small></div>
+    </div>
+    → <b>Split Pot</b>: Beide teilen. Hätte jemand eine 10 gehabt, hätte er mit 6–10 die höhere Straße und alles gewonnen.
+  </div>
+
+  <h3>Side Pot (Nebenpot) bei All-in</h3>
+  <p>Wer all-in geht, kann nur so viel gewinnen, wie er selbst eingesetzt hat – von jedem Gegner.</p>
+  <div class="box">
+    Ina geht mit <b>20</b> Chips all-in. Jan und Kai setzen beide <b>50</b>.
+    <ul>
+      <li><b>Hauptpot:</b> 3 × 20 = <b>60</b> – darum spielen alle drei.</li>
+      <li><b>Nebenpot:</b> 2 × 30 = <b>60</b> – darum spielen nur Jan und Kai.</li>
+    </ul>
+    Hat Ina die beste Hand, gewinnt sie den Hauptpot (60). Den Nebenpot bekommt der Bessere von Jan und Kai.
+  </div>
+
+  <div class="box tip"><strong class="t">💡 Wer zeigt zuerst?</strong>Es zeigt zuerst, wer in der letzten Setzrunde zuletzt gesetzt oder erhöht hat. Wurde am River nur gecheckt, zeigt der erste Spieler links vom Button zuerst. Wer verloren hat, darf seine Karten meist auch verdeckt abwerfen („mucken“).</div>
+</section>
+
+<!-- 7 BEISPIELE -->
+<section id="beispiele">
+  <h2><span class="num">7</span>Beispielrunden – komplett durchgespielt</h2>
+  <p class="lead">Hier siehst du alles in Aktion. Jede Runde zeigt die Aktionen, den Pot nach jeder Setzrunde und <i>warum</i> die Spieler so handeln. Blinds: <b>1/2 Chips</b>.</p>
+
+  <!-- BEISPIEL 1 -->
+  <div class="example" id="beispiel1">
+    <div class="head">
+      <h3>Beispielrunde 1: Der klassische Weg bis zum Showdown</h3>
+      <p>4 Spieler · jeder startet mit 100 Chips · alle vier Setzrunden</p>
+    </div>
+    <div class="body">
+      <div class="players">
+        <div class="player"><span class="n">Anna</span> <span class="chip d">D</span><br><span class="c">9<span class="s">♣</span></span><span class="c r">9<span class="s">♥</span></span><small>Taschenpaar Neuner</small></div>
+        <div class="player"><span class="n">Ben</span> <span class="chip sb">SB</span><br><span class="c r">7<span class="s">♦</span></span><span class="c">2<span class="s">♣</span></span><small>Die schwächste Starthand</small></div>
+        <div class="player"><span class="n">Clara</span> <span class="chip bb">BB</span><br><span class="c r">Q<span class="s">♥</span></span><span class="c r">J<span class="s">♥</span></span><small>Zwei Bilder, gleiche Farbe</small></div>
+        <div class="player"><span class="n">David</span> <small style="display:inline">UTG</small><br><span class="c">A<span class="s">♠</span></span><span class="c r">K<span class="s">♦</span></span><small>Sehr starke Starthand</small></div>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Preflop</span> Blinds: Ben 1, Clara 2</h4>
+        <ul class="act">
+          <li><span class="who">David</span> erhöht auf 6. <span class="why">A-K ist eine Top-Hand – also Druck machen, statt nur 2 zu zahlen.</span></li>
+          <li><span class="who">Anna</span> callt 6. <span class="why">Ein mittleres Paar ist gut genug, um mitzugehen – sie hofft auf eine dritte 9.</span></li>
+          <li><span class="who">Ben</span> foldet. <span class="why">7-2 ist zu schwach. Sein Small Blind (1) bleibt im Pot.</span></li>
+          <li><span class="who">Clara</span> callt (legt 4 zu ihren 2 dazu). <span class="why">Sie hat schon 2 im Pot und eine Hand mit Potenzial für Flush oder Straße.</span></li>
+        </ul>
+        Pot: 6 + 6 + 6 + 1 = <span class="pot">19</span>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Flop</span> <span class="board"><span class="c r">K<span class="s">♥</span></span><span class="c r">9<span class="s">♦</span></span><span class="c">4<span class="s">♥</span></span></span></h4>
+        <p><small>Ab jetzt beginnt der erste aktive Spieler links vom Button. Ben ist raus, also beginnt Clara.</small></p>
+        <ul class="act">
+          <li><span class="who">Clara</span> checkt. <span class="why">Sie hat noch nichts Fertiges, aber zwei Herzen auf dem Board – noch ein Herz und sie hat einen Flush (ein „Draw“).</span></li>
+          <li><span class="who">David</span> setzt 10. <span class="why">Er hat ein Paar Könige mit Ass – das „Top Pair“.</span></li>
+          <li><span class="who">Anna</span> erhöht auf 25. <span class="why">Sie hat einen Drilling Neuner (9-9-9) – sehr stark. Sie will den Pot vergrößern.</span></li>
+          <li><span class="who">Clara</span> callt 25. <span class="why">Sie spielt auf ihren Flush-Draw (und eine 10 würde ihr eine Straße K-Q-J-10-9 geben).</span></li>
+          <li><span class="who">David</span> callt (legt 15 zu seinen 10 dazu). <span class="why">Top Pair möchte er nicht wegwerfen.</span></li>
+        </ul>
+        Pot: 19 + 3 × 25 = <span class="pot">94</span>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Turn</span> <span class="board"><span class="c r">K<span class="s">♥</span></span><span class="c r">9<span class="s">♦</span></span><span class="c">4<span class="s">♥</span></span><span class="c">2<span class="s">♠</span></span></span></h4>
+        <ul class="act">
+          <li><span class="who">Clara</span> checkt. <span class="why">Die 2♠ hat ihr nicht geholfen.</span></li>
+          <li><span class="who">David</span> checkt. <span class="why">Nach Annas Erhöhung ist er vorsichtig geworden.</span></li>
+          <li><span class="who">Anna</span> setzt 40. <span class="why">Mit ihrem Drilling will sie Clara den nächsten Flush-Versuch teuer machen.</span></li>
+          <li><span class="who">Clara</span> foldet. <span class="why">40 Chips für eine Chance auf eine einzige Karte sind ihr zu viel.</span></li>
+          <li><span class="who">David</span> callt 40.</li>
+        </ul>
+        Pot: 94 + 2 × 40 = <span class="pot">174</span> &nbsp;·&nbsp; Anna und David haben jeweils noch <b>29 Chips</b> (100 − 6 − 25 − 40).
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">River</span> <span class="board"><span class="c r">K<span class="s">♥</span></span><span class="c r">9<span class="s">♦</span></span><span class="c">4<span class="s">♥</span></span><span class="c">2<span class="s">♠</span></span><span class="c">5<span class="s">♣</span></span></span></h4>
+        <ul class="act">
+          <li><span class="who">David</span> checkt.</li>
+          <li><span class="who">Anna</span> geht all-in mit 29.</li>
+          <li><span class="who">David</span> callt seine letzten 29. <span class="why">Bei so einem großen Pot will er sehen, ob Anna blufft.</span></li>
+        </ul>
+        Pot: 174 + 2 × 29 = <span class="pot">232</span>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Showdown</span></h4>
+        <div class="players">
+          <div class="player"><span class="n">Anna – Drilling ✅</span><br><span class="c">9<span class="s">♣</span></span><span class="c r">9<span class="s">♥</span></span><span class="c r">9<span class="s">♦</span></span><span class="c r">K<span class="s">♥</span></span><span class="c">5<span class="s">♣</span></span></div>
+          <div class="player"><span class="n">David – Ein Paar</span><br><span class="c r">K<span class="s">♦</span></span><span class="c r">K<span class="s">♥</span></span><span class="c">A<span class="s">♠</span></span><span class="c r">9<span class="s">♦</span></span><span class="c">5<span class="s">♣</span></span></div>
+        </div>
+        <div class="box ok" style="margin-bottom:0"><b>Anna gewinnt 232 Chips.</b> Ein Drilling schlägt ein Paar – egal wie stark der Kicker ist.<br><small>Ergebnis: Anna 232 · Ben 99 · Clara 69 · David 0</small></div>
+      </div>
+      <div class="box tip"><strong class="t">Was lernst du daraus?</strong>Auch eine starke Starthand wie A-K kann verlieren. Davids Fehler: Er hat nach Annas klarer Erhöhung auf dem Flop nie innegehalten. Wenn jemand plötzlich stark erhöht, ist ein „nur“ gutes Paar oft nicht mehr gut genug.</div>
+    </div>
+  </div>
+
+  <!-- BEISPIEL 2 -->
+  <div class="example" id="beispiel2">
+    <div class="head">
+      <h3>Beispielrunde 2: Gewinnen ohne Showdown (der Bluff)</h3>
+      <p>3 Spieler · zeigt, dass man nicht die beste Hand braucht</p>
+    </div>
+    <div class="body">
+      <div class="players">
+        <div class="player"><span class="n">Greta</span> <span class="chip d">D</span><br><span class="c">8<span class="s">♠</span></span><span class="c">7<span class="s">♠</span></span><small>Mittlere Karten, gleiche Farbe</small></div>
+        <div class="player"><span class="n">Hannes</span> <span class="chip sb">SB</span><br><span class="c">J<span class="s">♣</span></span><span class="c r">3<span class="s">♦</span></span><small>Schwach</small></div>
+        <div class="player"><span class="n">Ida</span> <span class="chip bb">BB</span><br><span class="c r">A<span class="s">♦</span></span><span class="c">10<span class="s">♣</span></span><small>Ordentlich</small></div>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Preflop</span> Blinds: Hannes 1, Ida 2</h4>
+        <p><small>Bei 3 Spielern spricht der Button preflop zuerst, denn er sitzt links vom Big Blind.</small></p>
+        <ul class="act">
+          <li><span class="who">Greta</span> erhöht auf 5. <span class="why">Am Button darf man mehr Hände spielen.</span></li>
+          <li><span class="who">Hannes</span> foldet. <span class="why">Sein 1 Chip bleibt im Pot.</span></li>
+          <li><span class="who">Ida</span> callt (legt 3 zu ihren 2 dazu).</li>
+        </ul>
+        Pot: 5 + 5 + 1 = <span class="pot">11</span>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Flop</span> <span class="board"><span class="c">K<span class="s">♣</span></span><span class="c r">Q<span class="s">♦</span></span><span class="c r">3<span class="s">♥</span></span></span></h4>
+        <ul class="act">
+          <li><span class="who">Ida</span> checkt. <span class="why">Sie hat nur „Ass hoch“ – nichts getroffen.</span></li>
+          <li><span class="who">Greta</span> setzt 7. <span class="why">Sie hat auch nichts. Aber Ida hat gecheckt – vielleicht ist sie schwach.</span></li>
+          <li><span class="who">Ida</span> callt 7. <span class="why">Mit Ass und 10 könnte ein Bube ihr eine Straße (A-K-Q-J-10) geben.</span></li>
+        </ul>
+        Pot: 11 + 2 × 7 = <span class="pot">25</span>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Turn</span> <span class="board"><span class="c">K<span class="s">♣</span></span><span class="c r">Q<span class="s">♦</span></span><span class="c r">3<span class="s">♥</span></span><span class="c">6<span class="s">♠</span></span></span></h4>
+        <ul class="act">
+          <li><span class="who">Ida</span> checkt.</li>
+          <li><span class="who">Greta</span> setzt 18. <span class="why">Sie erzählt eine konsequente Geschichte: „Ich habe einen König.“</span></li>
+          <li><span class="who">Ida</span> foldet. <span class="why">Sie glaubt die Geschichte und gibt auf.</span></li>
+        </ul>
+      </div>
+
+      <div class="box ok"><b>Greta gewinnt den Pot von 25 Chips</b> – ohne ihre Karten zu zeigen. Ihre 18 Chips vom Turn bekommt sie natürlich zurück, da niemand mitgegangen ist. Es gibt keinen River und keinen Showdown.</div>
+      <div class="box tip"><strong class="t">Was lernst du daraus?</strong>Ida hatte in diesem Moment sogar die bessere Hand (beide haben König und Dame vom Board, aber Idas Ass schlägt Gretas 8). Trotzdem hat Greta gewonnen. Das ist der Kern von Poker: Du kannst auch gewinnen, indem du andere zum Aufgeben bringst.<br><b>Aber Achtung:</b> Als Anfänger solltest du nur selten bluffen – gute Karten sind dein bester Freund.</div>
+    </div>
+  </div>
+
+  <!-- BEISPIEL 3 -->
+  <div class="example" id="beispiel3">
+    <div class="head">
+      <h3>Beispielrunde 3: Das Board spielt mit – Flush schlägt Straße</h3>
+      <p>2 Spieler bis zum Ende · zeigt, wie man die beste 5er-Hand aus 7 Karten findet</p>
+    </div>
+    <div class="body">
+      <div class="players">
+        <div class="player"><span class="n">Jonas</span><br><span class="c">10<span class="s">♣</span></span><span class="c r">J<span class="s">♦</span></span></div>
+        <div class="player"><span class="n">Lea</span><br><span class="c r">A<span class="s">♥</span></span><span class="c">4<span class="s">♠</span></span></div>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Vor dem River</span> Pot: <span class="pot">40</span></h4>
+        Board nach dem Turn: <span class="board"><span class="c r">Q<span class="s">♥</span></span><span class="c r">9<span class="s">♥</span></span><span class="c r">8<span class="s">♦</span></span><span class="c r">2<span class="s">♥</span></span></span>
+        <ul class="act">
+          <li><span class="who">Jonas</span> hat bereits eine <b>Straße</b>: Q-J-10-9-8. <span class="why">Eine sehr starke Hand.</span></li>
+          <li><span class="who">Lea</span> hat nur Ass hoch, aber <b>drei Herzen</b> sind auf dem Board – mit ihrem A♥ fehlt ihr nur noch ein Herz zum Flush.</li>
+        </ul>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">River</span> <span class="board"><span class="c r">Q<span class="s">♥</span></span><span class="c r">9<span class="s">♥</span></span><span class="c r">8<span class="s">♦</span></span><span class="c r">2<span class="s">♥</span></span><span class="c r">5<span class="s">♥</span></span></span></h4>
+        <ul class="act">
+          <li><span class="who">Jonas</span> setzt 30. <span class="why">Er ist stolz auf seine Straße.</span></li>
+          <li><span class="who">Lea</span> erhöht auf 80.</li>
+          <li><span class="who">Jonas</span> callt.</li>
+        </ul>
+        Pot: 40 + 2 × 80 = <span class="pot">200</span>
+      </div>
+
+      <div class="street">
+        <h4><span class="tag">Showdown</span> So findet man die beste Hand</h4>
+        <table>
+          <tr><th>Spieler</th><th>Alle 7 Karten</th><th>Beste 5 Karten</th></tr>
+          <tr><td><b>Jonas</b></td><td>10♣ J♦ + Q♥ 9♥ 8♦ 2♥ 5♥</td><td><span class="c r">Q<span class="s">♥</span></span><span class="c r">J<span class="s">♦</span></span><span class="c">10<span class="s">♣</span></span><span class="c r">9<span class="s">♥</span></span><span class="c r">8<span class="s">♦</span></span><br>Straße (Dame hoch)</td></tr>
+          <tr><td><b>Lea</b> ✅</td><td>A♥ 4♠ + Q♥ 9♥ 8♦ 2♥ 5♥</td><td><span class="c r">A<span class="s">♥</span></span><span class="c r">Q<span class="s">♥</span></span><span class="c r">9<span class="s">♥</span></span><span class="c r">5<span class="s">♥</span></span><span class="c r">2<span class="s">♥</span></span><br>Flush (Ass hoch)</td></tr>
+        </table>
+        <div class="box ok" style="margin-bottom:0"><b>Lea gewinnt 200 Chips.</b> Ein Flush steht in der Rangliste über der Straße. Lea nutzt nur <b>eine</b> ihrer beiden Karten (A♥) – die 4♠ spielt keine Rolle.</div>
+      </div>
+      <div class="box tip"><strong class="t">Was lernst du daraus?</strong>Achte immer darauf, was das Board für <b>andere</b> möglich macht. Sobald drei oder mehr Karten derselben Farbe liegen, ist ein Flush möglich – dann ist deine Straße nicht mehr so sicher, wie sie aussieht.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 QUIZ -->
+<section id="quiz">
+  <h2><span class="num">8</span>Teste dich: Wer gewinnt?</h2>
+  <p class="lead">Klicke auf eine Frage, um die Lösung zu sehen.</p>
+
+  <details>
+    <summary>Board: K♠ K♦ 7♣ 7♥ 2♠ — Spieler A: A♣ 3♦ · Spieler B: Q♥ Q♣</summary>
+    <div class="ans"><p><b>Spieler B gewinnt.</b> A hat K-K-7-7-A (Zwei Paare, Könige und Siebener). B hat K-K-Q-Q-7 (Zwei Paare, Könige und Damen). Das zweite Paar entscheidet: Damen schlagen Siebener. Das Ass von A spielt keine Rolle, weil der Kicker erst danach zählt.</p></div>
+  </details>
+  <details>
+    <summary>Board: A♠ K♠ Q♠ J♠ 3♦ — Spieler A: 10♠ 2♣ · Spieler B: 10♥ 10♦</summary>
+    <div class="ans"><p><b>Spieler A gewinnt – mit einem Royal Flush!</b> A♠ K♠ Q♠ J♠ 10♠. Spieler B hat „nur“ eine Straße A-K-Q-J-10.</p></div>
+  </details>
+  <details>
+    <summary>Board: 4♣ 5♦ 6♥ 9♠ K♣ — Spieler A: A♥ 2♠ · Spieler B: 3♣ 7♦</summary>
+    <div class="ans"><p><b>Spieler B gewinnt</b> mit der Straße 3-4-5-6-7. Spieler A hat keine Straße: Für A-2-3-4-5 fehlt ihm die 3. Er hat nur Ass hoch.</p></div>
+  </details>
+  <details>
+    <summary>Board: 8♥ 8♣ 8♦ J♠ J♥ — Spieler A: A♠ K♠ · Spieler B: 2♣ 3♦</summary>
+    <div class="ans"><p><b>Split Pot!</b> Das Board selbst ist ein Full House (8-8-8-J-J). Keiner der beiden kann es verbessern – also teilen sie den Pot.</p></div>
+  </details>
+  <details>
+    <summary>Board: 2♥ 6♥ 9♥ Q♣ K♥ — Spieler A: A♣ A♦ · Spieler B: 3♥ 4♠</summary>
+    <div class="ans"><p><b>Spieler B gewinnt</b> mit einem Flush (K♥ 9♥ 6♥ 3♥ 2♥). Das Paar Asse von Spieler A ist nur „Ein Paar“. Ein einzelnes Herz reicht bei vier Herzen auf dem Board.</p></div>
+  </details>
+</section>
+
+<!-- 9 TIPPS -->
+<section id="tipps">
+  <h2><span class="num">9</span>Tipps für deine ersten Spiele</h2>
+  <div class="grid g2">
+    <div class="box"><strong class="t">1. Spiele wenige, aber gute Hände</strong>Anfänger spielen fast immer zu viele Hände. Gute Starthände sind z. B. hohe Paare (A-A, K-K, Q-Q, J-J, 10-10) und A-K, A-Q, A-J, K-Q. Fold den Rest ruhig öfter.</div>
+    <div class="box"><strong class="t">2. Nutze deine Position</strong>Am Button und kurz davor kannst du mehr Hände spielen. In früher Position nur die stärksten.</div>
+    <div class="box"><strong class="t">3. Lies das Board</strong>Frag dich bei jeder neuen Karte: Welche Straßen oder Flushs sind jetzt möglich? Was ist die bestmögliche Hand („Nuts“)?</div>
+    <div class="box"><strong class="t">4. Achte auf die Größe der Einsätze</strong>Wer plötzlich viel setzt oder erhöht, hat oft eine starke Hand – vor allem bei Anfängerrunden.</div>
+    <div class="box"><strong class="t">5. Lieber setzen als nur mitgehen</strong>Mit einer starken Hand selbst zu setzen bringt dir mehr ein und schützt dich vor Draws der Gegner.</div>
+    <div class="box"><strong class="t">6. Spiele nur um das, was du verlieren kannst</strong>Poker soll Spaß machen. Spiele mit Spielgeld, Chips unter Freunden oder einem festen Budget.</div>
+  </div>
+
+  <h3>Spickzettel: Eine Runde auf einen Blick</h3>
+  <table>
+    <tr><th>Phase</th><th>Karten</th><th>Wer beginnt?</th></tr>
+    <tr><td>Blinds</td><td>–</td><td>SB und BB setzen Pflichteinsätze</td></tr>
+    <tr><td>Preflop</td><td>2 verdeckte pro Spieler</td><td>Links vom Big Blind</td></tr>
+    <tr><td>Flop</td><td>+ 3 offene</td><td>Erster aktiver Spieler links vom Button</td></tr>
+    <tr><td>Turn</td><td>+ 1 offene</td><td>Erster aktiver Spieler links vom Button</td></tr>
+    <tr><td>River</td><td>+ 1 offene</td><td>Erster aktiver Spieler links vom Button</td></tr>
+    <tr><td>Showdown</td><td>Beste 5 aus 7</td><td>Letzter Setzer/Erhöher zeigt zuerst</td></tr>
+  </table>
+</section>
+
+<!-- 10 GLOSSAR -->
+<section id="glossar">
+  <h2><span class="num">10</span>Glossar – Pokerbegriffe kurz erklärt</h2>
+  <dl class="gloss">
+    <dt>All-in</dt><dd>Alle eigenen Chips setzen.</dd>
+    <dt>Blinds</dt><dd>Pflichteinsätze von Small Blind und Big Blind vor dem Austeilen.</dd>
+    <dt>Board</dt><dd>Die (bis zu fünf) offenen Gemeinschaftskarten in der Tischmitte.</dd>
+    <dt>Button</dt><dd>Markierung für den Dealer-Platz; beste Position am Tisch.</dd>
+    <dt>Draw</dt><dd>Eine noch unfertige Hand, der eine Karte zur Straße oder zum Flush fehlt.</dd>
+    <dt>Hole Cards</dt><dd>Deine zwei verdeckten Karten.</dd>
+    <dt>Kicker</dt><dd>Beikarte, die bei gleicher Kombination entscheidet.</dd>
+    <dt>Muck</dt><dd>Karten verdeckt abwerfen.</dd>
+    <dt>Nuts</dt><dd>Die bestmögliche Hand bei diesem Board.</dd>
+    <dt>Pocket Pair</dt><dd>Ein Paar direkt auf der Hand (z. B. 9♣ 9♥).</dd>
+    <dt>Pot</dt><dd>Alle Chips, die in der aktuellen Hand gesetzt wurden.</dd>
+    <dt>Side Pot</dt><dd>Nebenpot, wenn ein Spieler all-in ist und andere weiter setzen.</dd>
+    <dt>Split Pot</dt><dd>Geteilter Pot bei exakt gleich guten Händen.</dd>
+    <dt>Suited</dt><dd>Beide Startkarten haben dieselbe Farbe (z. B. Q♥ J♥).</dd>
+    <dt>Under the Gun (UTG)</dt><dd>Der Platz links vom Big Blind, der preflop zuerst handeln muss.</dd>
+  </dl>
+</section>
+
+</main>
+
+<footer>
+  ♠ ♥ ♦ ♣ &nbsp; Texas Hold'em für Anfänger &nbsp; ♣ ♦ ♥ ♠<br>
+  Viel Spaß am Tisch – und denk dran: Spiel verantwortungsvoll.
+</footer>
+<a class="totop" href="#top" aria-label="Nach oben">↑</a>
+</body>
+</html>
