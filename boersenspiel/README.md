@@ -6,7 +6,7 @@ Webseite zu einem Börsenspiel für Kinder, gespielt ohne echte Käufe an der B�
 
 - Spielregeln und Gewinne (20 € bei 5 %, 50 € bei 8 %)
 - Rechner für Zielkurs und Ergebnis in Prozent
-- Depot für drei Mitspieler mit Kursen, Tauschen und Dreimonatsfrist je Titel
+- Depot für drei Mitspieler mit Kursen, Tauschen und Mindesthaltezeit von drei Monaten je Titel
 - Fragen und Aufgaben für die Teilnahme
 
 ## Starten

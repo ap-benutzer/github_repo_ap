@@ -90,8 +90,8 @@ header svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-1
 <li><div><h3>Tauschen</h3><p>Du darfst an beliebig vielen Tagen tauschen, aber höchstens 2 Titel pro Tag.</p></div></li>
 <li><div><h3>Immer mindestens 3 Titel</h3><p>Du darfst auch Titel abgeben, ohne neue zu nehmen. Es müssen aber immer 3 bis 5 in deinem Depot sein.</p></div></li>
 <li><div><h3>Erst aufschreiben, dann gilt es</h3><p>Trage den Tausch vor 17 Uhr ein und lass ihn abzeichnen. Für den neuen Titel zählt der Schlusskurs dieses Tages.</p></div></li>
-<li><div><h3>Neuer Titel, neuer Start</h3><p>Ein neu übernommener Titel beginnt bei 0 % und bekommt eigene drei Monate. Das gilt auch, wenn du ihn früher schon einmal hattest.</p></div></li>
-<li><div><h3>Ein Treffer in drei Monaten reicht</h3><p>Erreicht der Schlusskurs eines Titels innerhalb von drei Monaten nach der Übernahme deinen Zielkurs, während er in deinem Depot ist, hast du gewonnen und bist fertig. Ohne Treffer zählt er danach nicht mehr.</p></div></li>
+<li><div><h3>Neuer Titel, neuer Start</h3><p>Ein neu übernommener Titel beginnt bei 0 %, und seine drei Monate fangen neu an. Das gilt auch, wenn du ihn früher schon einmal hattest.</p></div></li>
+<li><div><h3>Ein Treffer nach mindestens drei Monaten reicht</h3><p>Ein Titel muss mindestens drei Monate in deinem Depot sein, bevor er zählt. Liegt sein Schlusskurs dann oder an einem späteren Tag mindestens bei deinem Zielkurs, hast du gewonnen und bist fertig. Ein Zielkurs, der nur vorher erreicht wurde, zählt nicht.</p></div></li>
 </ol></div></section>
 
 <style>
@@ -102,7 +102,7 @@ header svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-1
 </style>
 <section id="rechner" class="band"><div class="in">
 <div><h2>Zielkurs ausrechnen</h2><p>Rechne gleich beim Einstieg deinen Zielkurs aus: Einstiegskurs × 1,05 bei 5 % oder × 1,08 bei 8 %.</p>
-<p>Dein Ergebnis in Prozent ist (Schlusskurs − Einstiegskurs) ÷ Einstiegskurs × 100. Gerundet wird nicht: 4,99 % sind noch keine 5 %.</p><p style="margin:0">Mia nimmt eine Aktie für 40,00 €. Nach sieben Wochen schließt sie bei 42,60 €. Mit dem 5-%-Tipp hat Mia gewonnen, mit dem 8-%-Tipp muss sie weiter warten.</p></div>
+<p>Dein Ergebnis in Prozent ist (Schlusskurs − Einstiegskurs) ÷ Einstiegskurs × 100. Gerundet wird nicht: 4,99 % sind noch keine 5 %.</p><p style="margin:0">Mia nimmt eine Aktie für 40,00 €. Nach drei Monaten schließt sie bei 42,60 €. Mit dem 5-%-Tipp hat Mia gewonnen, mit dem 8-%-Tipp muss sie weiter warten.</p></div>
 <div><div class="two"><label for="c1">Einstiegskurs in €<input id="c1" inputmode="decimal" value="40,00"></label><label for="c2">Schlusskurs in €<input id="c2" inputmode="decimal" value="42,60"></label></div><div id="res" aria-live="polite"></div></div>
 </div></section>
 
@@ -168,16 +168,16 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const P=()=>S.players[S.cur],say=m=>$('msg').textContent=m||'';
 const change=f=>{const before=JSON.stringify(S),err=f();if(err){S=JSON.parse(before);say(err);return false}past.push(before);past=past.slice(-30);swap=null;sure=false;save();draw();say('');return true};
 
-// Treffer: Schlusskurs nach der Übernahme, innerhalb der Frist und vor der Abgabe
-const hitOf=(t,tip)=>t.entry&&t.date?[...t.prices].sort((a,b)=>a.date<b.date?-1:1).find(q=>q.date>t.date&&q.date<=plus3(t.date)&&(!t.out||q.date<t.out)&&reached(q.close,t.entry,tip)):null;
+// Treffer: Schlusskurs frühestens drei Monate nach der Übernahme und vor der Abgabe
+const hitOf=(t,tip)=>t.entry&&t.date?[...t.prices].sort((a,b)=>a.date<b.date?-1:1).find(q=>q.date>=plus3(t.date)&&(!t.out||q.date<t.out)&&reached(q.close,t.entry,tip)):null;
 const winOf=p=>p.start?p.titles.map(t=>({t,q:hitOf(t,p.tip)})).filter(x=>x.q).sort((a,b)=>a.q.date<b.q.date?-1:1)[0]:null;
 const act=p=>p.titles.filter(t=>!t.out);
 const same=(p,n)=>act(p).some(t=>t.name.toLowerCase()===n.toLowerCase());
 
 const card=(p,t,i,won)=>{
- const q=[...t.prices].sort((a,b)=>a.date<b.date?1:-1)[0],g=t.entry&&q?gain(q.close,t.entry):0,h=hitOf(t,p.tip),end=plus3(t.date),over=!h&&today()>end;
+ const q=[...t.prices].sort((a,b)=>a.date<b.date?1:-1)[0],g=t.entry&&q?gain(q.close,t.entry):0,h=hitOf(t,p.tip),end=plus3(t.date),early=!h&&today()<end&&q&&t.entry&&reached(q.close,t.entry,p.tip);
  return `<div class="t ${h?'hit':''}"><div class="top"><h3>${esc(t.name)}</h3><span class="pc">${t.entry?pct(g):'Kurs fehlt'}</span></div>
- ${t.entry?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,g/p.tip*100))}%"></i></div><div class="top note"><span>Einstieg ${eur(t.entry)} am ${de(t.date)}</span><span>Ziel ${eur(target(t.entry,p.tip))}</span><span>${h?'Treffer am '+de(h.date):over?'Zeit abgelaufen, zählt nicht mehr':'Zeit bis '+de(end)}</span></div>${q?`<p class="note" style="margin:4px 0 0">Letzter Schlusskurs: ${eur(q.close)} am ${de(q.date)}</p>`:''}`
+ ${t.entry?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,g/p.tip*100))}%"></i></div><div class="top note"><span>Einstieg ${eur(t.entry)} am ${de(t.date)}</span><span>Ziel ${eur(target(t.entry,p.tip))}</span><span>${h?'Treffer am '+de(h.date):early?'Ziel erreicht, zählt aber erst ab '+de(end):'Zählt ab '+de(end)}</span></div>${q?`<p class="note" style="margin:4px 0 0">Letzter Schlusskurs: ${eur(q.close)} am ${de(q.date)}</p>`:''}`
  :`<p class="note">Übernommen am ${de(t.date)}. Trage den Schlusskurs dieses Tages ein.</p>`}
  ${won?'':`<div class="row" style="margin-top:12px">${t.entry?`<label for="d${i}">Datum<input type="date" id="d${i}" max="${today()}" value="${today()}"></label><label for="p${i}">Schlusskurs in €<input id="p${i}" inputmode="decimal"></label><button data-a="price" data-i="${i}">Eintragen</button>`:`<label for="e${i}">Einstiegskurs in €<input id="e${i}" inputmode="decimal"></label><button data-a="entry" data-i="${i}">Eintragen</button>`}<button data-a="swap" data-i="${i}">Tauschen</button></div>
  ${swap===i?`<div class="row" style="margin-top:14px"><label for="sn">Neuer Titel (leer lassen: nur abgeben)<input id="sn" maxlength="60"></label><label for="sd">Tauschtag<input type="date" id="sd" max="${today()}" value="${today()}"></label><button class="main" data-a="doswap" data-i="${i}">Tausch festhalten</button><button data-a="noswap">Abbrechen</button></div>`:''}`}</div>`};
