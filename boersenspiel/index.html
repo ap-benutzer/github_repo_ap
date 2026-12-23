@@ -92,6 +92,7 @@ header svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-1
 <li><div><h3>Erst aufschreiben, dann gilt es</h3><p>Trage den Tausch vor 17 Uhr ein und lass ihn abzeichnen. Für den neuen Titel zählt der Schlusskurs dieses Tages.</p></div></li>
 <li><div><h3>Neuer Titel, neuer Start</h3><p>Ein neu übernommener Titel beginnt bei 0 %, und seine drei Monate fangen neu an. Das gilt auch, wenn du ihn früher schon einmal hattest.</p></div></li>
 <li><div><h3>Ein Treffer nach mindestens drei Monaten reicht</h3><p>Ein Titel muss mindestens drei Monate in deinem Depot sein, bevor er zählt. Liegt sein Schlusskurs dann an mindestens fünf aufeinanderfolgenden Börsentagen bei deinem Zielkurs oder höher, hast du gewonnen und bist fertig. Tage vor Ablauf der drei Monate zählen nicht mit.</p></div></li>
+<li><div><h3>Nach vier Monaten fliegt ein Titel raus</h3><p>Hat ein Titel vier Monate nach der Übernahme keinen Treffer geschafft, fliegt er aus deinem Depot. Hast du dann weniger als 3 Titel, nimmst du sofort neue dazu. Diese Nachrücker zählen nicht zu den 2 Titeln pro Tag.</p></div></li>
 </ol></div></section>
 
 <style>
@@ -148,8 +149,8 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>iso(new Date());
 const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
 const de=s=>s.split('-').reverse().join('.');
-// Gleicher Kalendertag drei Monate später, am Monatsende gekürzt
-const plus3=s=>{const [y,m,d]=s.split('-').map(Number),last=new Date(y,m+3,0).getDate();return iso(new Date(y,m+2,Math.min(d,last)))};
+// Gleicher Kalendertag n Monate später, am Monatsende gekürzt
+const plusM=(s,n)=>{const [y,m,d]=s.split('-').map(Number),last=new Date(y,m+n,0).getDate();return iso(new Date(y,m+n-1,Math.min(d,last)))},plus3=s=>plusM(s,3),plus4=s=>plusM(s,4);
 const num=s=>{s=String(s).trim().replace(/[€\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)&&+s>0?+s:null};
 const eur=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
 // Prozent werden abgeschnitten, nicht gerundet: 9,99 % sind noch keine 10 %
@@ -175,24 +176,26 @@ const easter=y=>{const a=y%19,b=y/100|0,c=y%100,d=(19*a+b-(b>>2)-((b-((b+8)/25|0
 const open=s=>{const [y,m,d]=s.split('-').map(Number),x=new Date(y,m-1,d),w=x.getDay(),k=Math.round((x-easter(y))/864e5);return w>0&&w<6&&k!==-2&&k!==1&&!['01-01','05-01','12-24','12-25','12-26','12-31'].includes(s.slice(5))};
 const nextOpen=s=>{const [y,m,d]=s.split('-').map(Number);let i=1,r;do r=iso(new Date(y,m-1,d+i++));while(!open(r));return r};
 const NEED=5;
-// Serie: Schlusskurse am Ziel an direkt aufeinanderfolgenden Börsentagen, frühestens drei Monate nach der Übernahme und vor der Abgabe
+// Serie: Schlusskurse am Ziel an direkt aufeinanderfolgenden Börsentagen, drei bis vier Monate nach der Übernahme und vor der Abgabe
 const runOf=(t,tip)=>{let n=0,last=null;if(!t.entry||!t.date)return {n,hit:null};
  for(const q of [...t.prices].sort((a,b)=>a.date<b.date?-1:1)){
-  if(q.date<plus3(t.date)||(t.out&&q.date>=t.out)||!open(q.date))continue;
+  if(q.date<plus3(t.date)||q.date>plus4(t.date)||(t.out&&q.date>=t.out)||!open(q.date))continue;
   n=reached(q.close,t.entry,tip)?(last&&n&&nextOpen(last)===q.date?n+1:1):0;last=q.date;
   if(n===NEED)return {n,hit:q};
  }return {n,hit:null}};
 const hitOf=(t,tip)=>runOf(t,tip).hit;
 const winOf=p=>p.start?p.titles.map(t=>({t,q:hitOf(t,p.tip)})).filter(x=>x.q).sort((a,b)=>a.q.date<b.q.date?-1:1)[0]:null;
-const act=p=>p.titles.filter(t=>!t.out);
+// Rausgeflogen: vier Monate vorbei und kein Treffer
+const gone=(p,t)=>!!p.start&&!t.out&&!!t.date&&today()>plus4(t.date)&&!hitOf(t,p.tip);
+const act=p=>p.titles.filter(t=>!t.out&&!gone(p,t));
 const same=(p,n)=>act(p).some(t=>t.name.toLowerCase()===n.toLowerCase());
 
 const card=(p,t,i,won)=>{
- const q=[...t.prices].sort((a,b)=>a.date<b.date?1:-1)[0],g=t.entry&&q?gain(q.close,t.entry):0,{n:run,hit:h}=runOf(t,p.tip),end=plus3(t.date),early=!h&&today()<end&&q&&t.entry&&reached(q.close,t.entry,p.tip);
+ const q=[...t.prices].sort((a,b)=>a.date<b.date?1:-1)[0],g=t.entry&&q?gain(q.close,t.entry):0,{n:run,hit:h}=runOf(t,p.tip),end=plus3(t.date),off=gone(p,t),early=!h&&today()<end&&q&&t.entry&&reached(q.close,t.entry,p.tip);
  return `<div class="t ${h?'hit':''}"><div class="top"><h3>${esc(t.name)}</h3><span class="pc">${t.entry?pct(g):'Kurs fehlt'}</span></div>
- ${t.entry?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,g/p.tip*100))}%"></i></div><div class="top note"><span>Einstieg ${eur(t.entry)} am ${de(t.date)}</span><span>Ziel ${eur(target(t.entry,p.tip))}</span><span>${h?'Treffer am '+de(h.date):run?run+' von '+NEED+' Tagen in Folge am Ziel':early?'Ziel erreicht, zählt aber erst ab '+de(end):'Zählt ab '+de(end)}</span></div>${q?`<p class="note" style="margin:4px 0 0">Letzter Schlusskurs: ${eur(q.close)} am ${de(q.date)}</p>`:''}`
+ ${t.entry?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,g/p.tip*100))}%"></i></div><div class="top note"><span>Einstieg ${eur(t.entry)} am ${de(t.date)}</span><span>Ziel ${eur(target(t.entry,p.tip))}</span><span>${h?'Treffer am '+de(h.date):off?'Rausgeflogen nach dem '+de(plus4(t.date)):run?run+' von '+NEED+' Tagen in Folge am Ziel, Zeit bis '+de(plus4(t.date)):early?'Ziel erreicht, zählt aber erst ab '+de(end):'Zählt vom '+de(end)+' bis '+de(plus4(t.date))}</span></div>${q?`<p class="note" style="margin:4px 0 0">Letzter Schlusskurs: ${eur(q.close)} am ${de(q.date)}</p>`:''}`
  :`<p class="note">Übernommen am ${de(t.date)}. Trage den Schlusskurs dieses Tages ein.</p>`}
- ${won?'':`<div class="row" style="margin-top:12px">${t.entry?`<label for="d${i}">Datum<input type="date" id="d${i}" max="${today()}" value="${today()}"></label><label for="p${i}">Schlusskurs in €<input id="p${i}" inputmode="decimal"></label><button data-a="price" data-i="${i}">Eintragen</button>`:`<label for="e${i}">Einstiegskurs in €<input id="e${i}" inputmode="decimal"></label><button data-a="entry" data-i="${i}">Eintragen</button>`}<button data-a="swap" data-i="${i}">Tauschen</button></div>
+ ${won?'':`<div class="row" style="margin-top:12px">${t.entry?`<label for="d${i}">Datum<input type="date" id="d${i}" max="${off?plus4(t.date):today()}" value="${off?plus4(t.date):today()}"></label><label for="p${i}">Schlusskurs in €<input id="p${i}" inputmode="decimal"></label><button data-a="price" data-i="${i}">Eintragen</button>`:`<label for="e${i}">Einstiegskurs in €<input id="e${i}" inputmode="decimal"></label><button data-a="entry" data-i="${i}">Eintragen</button>`}${off?'':`<button data-a="swap" data-i="${i}">Tauschen</button>`}</div>
  ${swap===i?`<div class="row" style="margin-top:14px"><label for="sn">Neuer Titel (leer lassen: nur abgeben)<input id="sn" maxlength="60"></label><label for="sd">Tauschtag<input type="date" id="sd" max="${today()}" value="${today()}"></label><button class="main" data-a="doswap" data-i="${i}">Tausch festhalten</button><button data-a="noswap">Abbrechen</button></div>`:''}`}</div>`};
 
 const draw=()=>{
@@ -208,8 +211,11 @@ const draw=()=>{
  }else{
   h+=`<p style="margin:16px 0 0">Tipp: ${p.tip} % für ${p.tip===10?20:50} €. Start am ${de(p.start)}. ${a.length} Titel im Depot.</p>`;
   if(won)h+=`<div class="win">Treffer! ${esc(won.t.name)} hat am ${de(won.q.date)} den fünften Börsentag in Folge das Ziel gehalten. Du gewinnst ${p.tip===10?20:50} €.</div>`;
-  h+=p.titles.map((t,i)=>t.out?'':card(p,t,i,won)).join('');
+  if(!won&&a.length<3)h+=`<div class="win">Dein Depot hat nur noch ${a.length} Titel. Nimm mindestens ${3-a.length} neue dazu.</div>`;
+  h+=p.titles.map((t,i)=>a.includes(t)?card(p,t,i,won):'').join('');
   if(!won&&a.length<5)h+='<div class="t"><h3>Titel dazunehmen</h3><div class="row" style="margin-top:8px"><label for="xn">Aktie oder ETF<input id="xn" maxlength="60"></label><label for="xd">Tag<input type="date" id="xd" max="'+today()+'" value="'+today()+'"></label><button data-a="more">Dazunehmen</button></div></div>';
+  const off=p.titles.map((t,i)=>gone(p,t)?card(p,t,i,won):'').join('');
+  if(off)h+='<h3 style="margin-top:24px">Rausgeflogene Titel</h3><p class="note" style="margin:6px 0 0">Fehlende Kurse aus der Spielzeit kannst du hier noch nachtragen.</p>'+off;
   const out=p.titles.filter(t=>t.out).sort((x,y)=>x.out<y.out?1:-1);
   if(out.length)h+=`<h3 style="margin-top:24px">Abgegebene Titel</h3><ul id="log">${out.map(t=>`<li>${esc(t.name)}: ${de(t.date)} bis ${de(t.out)}</li>`).join('')}</ul>`;
  }
@@ -217,8 +223,8 @@ const draw=()=>{
 };
 
 const dayCheck=(p,d)=>!d?'Bitte wähle ein Datum.':d>today()?'Das Datum liegt in der Zukunft.':d<=p.start?'Tauschen geht erst nach dem ersten Spieltag.':'';
-// Höchstens 2 Titel pro Tag: gezählt wird die größere Zahl aus Abgaben und Zugängen
-const limit=(p,d)=>Math.max(p.titles.filter(t=>t.out===d).length,p.titles.filter(t=>t.date===d&&d!==p.start).length)>2?'An einem Tag darfst du höchstens 2 Titel tauschen.':'';
+// Höchstens 2 Titel pro Tag: gezählt wird die größere Zahl aus Abgaben und Zugängen, ohne Nachrücker
+const limit=(p,d)=>Math.max(p.titles.filter(t=>t.out===d).length,p.titles.filter(t=>t.date===d&&d!==p.start&&!t.refill).length)>2?'An einem Tag darfst du höchstens 2 Titel tauschen.':'';
 const fresh=(name,date)=>({name,date,entry:null,out:null,prices:[]});
 const A={
  tab:i=>{S.cur=i;swap=null;sure=false;save();draw();say('')},
@@ -228,11 +234,11 @@ const A={
  del:i=>change(()=>{P().titles.splice(i,1)}),
  start:()=>change(()=>{const p=P(),d=$('st').value;if(!p.tip)return 'Wähle zuerst 10 % oder 15 %.';if(p.titles.length<3)return 'Du brauchst mindestens 3 Titel.';if(!d)return 'Bitte wähle den ersten Spieltag.';p.start=d;p.titles.forEach(t=>t.date=d)}),
  entry:i=>change(()=>{const v=num($('e'+i).value),t=P().titles[i];if(!v)return 'Bitte gib einen Kurs ein, zum Beispiel 42,60.';if(t.date>today())return 'Der Spieltag liegt noch in der Zukunft.';t.entry=v}),
- price:i=>change(()=>{const v=num($('p'+i).value),d=$('d'+i).value,t=P().titles[i];if(!v)return 'Bitte gib einen Kurs ein, zum Beispiel 42,60.';if(!d||d>today())return 'Bitte wähle ein Datum bis heute.';if(d<=t.date)return 'Kurse zählen erst ab dem Tag nach der Übernahme.';if(!open(d))return 'An diesem Tag ist die Börse geschlossen.';t.prices=t.prices.filter(q=>q.date!==d);t.prices.push({date:d,close:v})}),
+ price:i=>change(()=>{const v=num($('p'+i).value),d=$('d'+i).value,t=P().titles[i];if(!v)return 'Bitte gib einen Kurs ein, zum Beispiel 42,60.';if(!d||d>today())return 'Bitte wähle ein Datum bis heute.';if(d<=t.date)return 'Kurse zählen erst ab dem Tag nach der Übernahme.';if(d>plus4(t.date))return 'Nach vier Monaten zählen Kurse für diesen Titel nicht mehr.';if(!open(d))return 'An diesem Tag ist die Börse geschlossen.';t.prices=t.prices.filter(q=>q.date!==d);t.prices.push({date:d,close:v})}),
  swap:i=>{swap=i;draw();say('');$('sn').focus()},
  noswap:()=>{swap=null;draw();say('')},
  doswap:i=>change(()=>{const p=P(),t=p.titles[i],n=$('sn').value.trim(),d=$('sd').value,e=dayCheck(p,d);if(e)return e;if(d<=t.date)return 'Diesen Titel hast du an dem Tag erst übernommen.';if(!n&&act(p).length<=3)return 'Du musst mindestens 3 Titel behalten.';if(n&&same(p,n))return 'Diesen Titel hast du schon.';t.out=d;if(n)p.titles.push(fresh(n,d));return limit(p,d)}),
- more:()=>change(()=>{const p=P(),n=$('xn').value.trim(),d=$('xd').value,e=dayCheck(p,d);if(!n)return 'Bitte gib eine Aktie oder einen ETF ein.';if(e)return e;if(same(p,n))return 'Diesen Titel hast du schon.';p.titles.push(fresh(n,d));return limit(p,d)})
+ more:()=>change(()=>{const p=P(),n=$('xn').value.trim(),d=$('xd').value,e=dayCheck(p,d);if(!n)return 'Bitte gib eine Aktie oder einen ETF ein.';if(e)return e;if(same(p,n))return 'Diesen Titel hast du schon.';const t=fresh(n,d);if(act(p).length<3)t.refill=true;p.titles.push(t);return limit(p,d)})
 };
 $('depot').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](+b.dataset.i)});
 $('play').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.closest('.row')?.querySelector('button')?.click()});
