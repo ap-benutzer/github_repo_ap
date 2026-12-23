@@ -4,7 +4,7 @@ Webseite zu einem Börsenspiel für Kinder, gespielt ohne echte Käufe an der B�
 
 ## Inhalt
 
-- Spielregeln und Gewinne (20 € bei 5 %, 50 € bei 8 %)
+- Spielregeln und Gewinne (20 € bei 10 %, 50 € bei 15 %)
 - Rechner für Zielkurs und Ergebnis in Prozent
 - Depot für drei Mitspieler mit Kursen, Tauschen und Mindesthaltezeit von drei Monaten je Titel
 - Fragen und Aufgaben für die Teilnahme
