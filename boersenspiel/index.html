@@ -28,13 +28,14 @@ label{display:block;font-weight:500;font-size:15px}
 <body>
 
 <style>
-header{background:#8fdcf0;color:#12304d;position:relative}
+header{background:#8fdcf0;color:#12304d;position:relative;overflow:hidden}
 header .in{padding:18px max(5vw,16px) 0;max-width:1240px}
 nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
 header h1{margin:26px 0 12px}header p{font-size:19px;max-width:44ch}
 header .btn{border-color:#12304d;margin:4px 8px 0 0}
 header .main{background:#ffd23f}
-header svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-10px}
+header svg{display:block;width:100%;height:min(38.34vw,470px);margin-top:14px}
+@media(max-width:600px){header svg{width:600px;height:230px;margin-left:calc(100% - 600px)}}
 </style>
 <header>
   <div class="in">
@@ -43,15 +44,15 @@ header svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-1
     <p>Finde eine Aktie oder einen ETF, der in drei Monaten kräftig steigt. Du kaufst nichts in echt und kannst kein Geld verlieren.</p>
     <a class="btn main" href="#depot">Zum Depot</a><a class="btn" href="#regeln">Regeln lesen</a>
   </div>
-  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ein Stier klettert auf einer Kurslinie zu den Fahnen bei 10 und 15 Prozent">
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Ein Stier klettert auf einer Kurslinie zu den Fahnen bei 10 und 15 Prozent">
     <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fb0"/><stop offset="1" stop-color="#63b7c4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffae34"/></linearGradient></defs>
     <circle cx="330" cy="120" r="58" fill="#fff3b8"/>
     <g fill="#fff"><path d="M130 150q8-34 44-28 18-32 52-12 34-6 34 26 22 2 20 18H124q-6-2 6-4z" opacity=".9"/><path d="M640 92q6-24 32-20 14-24 40-8 26-4 26 18 16 2 14 14H634q-4-2 6-4z" opacity=".85"/></g>
-    <path d="M0 330Q120 210 230 270T460 220 700 250 930 130 1200 230V460H0z" fill="#74c5d8"/>
-    <path d="M0 390Q150 290 300 335T600 290 860 200 1200 300V460H0z" fill="url(#g1)"/>
-    <path d="M0 440L250 400 330 418 520 330 600 352 760 236 840 262 985 130 1200 150V460H0z" fill="url(#g2)"/>
-    <path d="M985 130L1200 150V460H1040z" fill="#f08c2e" opacity=".5"/>
-    <path d="M0 440L250 400 330 418 520 330 600 352 760 236 840 262 985 130" fill="none" stroke="#12304d" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M-2400 300Q-2000 200 -1600 290T-800 300C-600 350 -90 420 0 330Q120 210 230 270T460 220 700 250 930 130 1200 230L3600 300V461H-2400z" fill="#74c5d8"/>
+    <path d="M-2400 370Q-2000 300 -1500 370T-750 370C-550 370 -120 470 0 390Q150 290 300 335T600 290 860 200 1200 300L3600 320V461H-2400z" fill="url(#g1)"/>
+    <path d="M-2400 440L-1500 452 -700 428 -420 448 0 440 250 400 330 418 520 330 600 352 760 236 840 262 985 130 1200 150 1700 215 3600 330V461H-2400z" fill="url(#g2)"/>
+    <path d="M985 130L1200 150 1700 215 3600 330V461H1040z" fill="#f08c2e" opacity=".5"/>
+    <path d="M-2400 440L-1500 452 -700 428 -420 448 0 440 250 400 330 418 520 330 600 352 760 236 840 262 985 130" fill="none" stroke="#12304d" stroke-width="9" stroke-linejoin="round"/>
     <g font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#fff"><path d="M760 236V118" stroke="#12304d" stroke-width="7" stroke-linecap="round"/><path d="M763 120h92l-18 25 18 25h-92z" fill="#2077a0"/><text x="773" y="156">10 %</text><path d="M985 130V20" stroke="#12304d" stroke-width="7" stroke-linecap="round"/><path d="M988 22h100l-18 27 18 27H988z" fill="#d81e4a"/><text x="1000" y="60">15 %</text></g>
     <g transform="translate(560 268) rotate(-24)">
       <path d="M-78-14q-26-18-20-46" fill="none" stroke="#7a3b22" stroke-width="7" stroke-linecap="round"/><circle cx="-98" cy="-62" r="8" fill="#4d2314"/>
