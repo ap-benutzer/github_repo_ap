@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das Börsenspiel oder making money</title>
+<meta name="claude:search" content="Webseite zu einem Börsenspiel für Kinder: Gewinne, neun Spielregeln, Zielkurs-Rechner und Aufgaben für drei Mitspieler. Bunte Berglandschaft mit einem Stier, der auf einer Kurslinie zu zwei Fahnen bei 10 % und 15 % klettert. Auch: Aktienspiel, Planspiel Börse, Spielanleitung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf5,#10243a);--ink:light-dark(#12304d,#f3f6ee);--sun:light-dark(#ffd23f,#e9b71f);--on:#12304d;--pink:light-dark(#d81e4a,#ff7f9b);--sea:light-dark(#c9ecec,#1b4557);--card:light-dark(#fff,#1a354f);--line:light-dark(#12304d33,#f3f6ee3d);--ok:light-dark(#0b6b4f,#7fe0bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,ui-rounded,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:18px}h3{font-size:21px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(36px,6vw,72px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+a{color:inherit}button,input{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:14px;background:transparent;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.main{background:var(--sun);color:var(--on);border-color:var(--on)}
+input{min-height:44px;width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px}
+label{display:block;font-weight:500;font-size:15px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#8fdcf0;color:#12304d;position:relative}
+header .in{padding:18px max(5vw,16px) 0;max-width:1240px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+header h1{margin:26px 0 12px}header p{font-size:19px;max-width:44ch}
+header .btn{border-color:#12304d;margin:4px 8px 0 0}
+header .main{background:#ffd23f}
+header svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-10px}
+</style>
+<header>
+  <div class="in">
+    <nav aria-label="Seite"><a href="#gewinne">Gewinne</a><a href="#regeln">Regeln</a><a href="#rechner">Rechner</a><a href="#aufgaben">Aufgaben</a></nav>
+    <h1>Das Börsenspiel oder making money</h1>
+    <p>Finde eine Aktie oder einen ETF, der in drei Monaten kräftig steigt. Du kaufst nichts in echt und kannst kein Geld verlieren.</p>
+    <a class="btn main" href="#regeln">Regeln lesen</a><a class="btn" href="#rechner">Zielkurs ausrechnen</a>
+  </div>
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ein Stier klettert auf einer Kurslinie zu den Fahnen bei 10 und 15 Prozent">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fb0"/><stop offset="1" stop-color="#63b7c4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffae34"/></linearGradient></defs>
+    <circle cx="330" cy="120" r="58" fill="#fff3b8"/>
+    <g fill="#fff"><path d="M130 150q8-34 44-28 18-32 52-12 34-6 34 26 22 2 20 18H124q-6-2 6-4z" opacity=".9"/><path d="M640 92q6-24 32-20 14-24 40-8 26-4 26 18 16 2 14 14H634q-4-2 6-4z" opacity=".85"/></g>
+    <path d="M0 330Q120 210 230 270T460 220 700 250 930 130 1200 230V460H0z" fill="#74c5d8"/>
+    <path d="M0 390Q150 290 300 335T600 290 860 200 1200 300V460H0z" fill="url(#g1)"/>
+    <path d="M0 440L250 400 330 418 520 330 600 352 760 236 840 262 985 130 1200 150V460H0z" fill="url(#g2)"/>
+    <path d="M985 130L1200 150V460H1040z" fill="#f08c2e" opacity=".5"/>
+    <path d="M0 440L250 400 330 418 520 330 600 352 760 236 840 262 985 130" fill="none" stroke="#12304d" stroke-width="9" stroke-linejoin="round"/>
+    <g font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#fff"><path d="M760 236V118" stroke="#12304d" stroke-width="7" stroke-linecap="round"/><path d="M763 120h92l-18 25 18 25h-92z" fill="#2077a0"/><text x="773" y="156">10 %</text><path d="M985 130V20" stroke="#12304d" stroke-width="7" stroke-linecap="round"/><path d="M988 22h100l-18 27 18 27H988z" fill="#d81e4a"/><text x="1000" y="60">15 %</text></g>
+    <g transform="translate(560 268) rotate(-24)">
+      <path d="M-78-14q-26-18-20-46" fill="none" stroke="#7a3b22" stroke-width="7" stroke-linecap="round"/><circle cx="-98" cy="-62" r="8" fill="#4d2314"/>
+      <g fill="#7a3b22"><path d="M-62 10h20v52h-20zM22 10h20v50H22z"/></g>
+      <path d="M-80-6Q-82-52-30-52H36Q66-50 64-12 62 28 26 28H-46Q-78 28-80-6z" fill="#a4532f"/><path d="M-78 4Q-20 24 64-8 60 28 26 28H-46Q-76 28-78 4z" fill="#8a4326"/>
+      <g fill="#a4532f"><path d="M-44 14h20v50h-20zM40 8h20v50H40z"/></g><g fill="#3a1a10"><path d="M-62 56h20v10h-20zM-44 58h20v10h-20zM22 54h20v10H22zM40 52h20v10H40z"/></g>
+      <path d="M62-86Q40-92 42-116 58-104 76-98zM106-90Q128-98 124-122 110-108 92-100z" fill="#fff6dc"/>
+      <path d="M46-70l-20-6 16 20zM116-74l20-8-14 22z" fill="#8a4326"/>
+      <path d="M52-96Q84-108 112-96 120-60 108-34 84-20 60-32 44-62 52-96z" fill="#b9643b"/><ellipse cx="86" cy="-40" rx="28" ry="18" fill="#f3c9a4"/><g fill="#3a1a10"><circle cx="76" cy="-43" r="3.6"/><circle cx="97" cy="-44" r="3.6"/><circle cx="69" cy="-74" r="5.5"/><circle cx="99" cy="-75" r="5.5"/></g><path d="M76-32q11 8 22-1" fill="none" stroke="#3a1a10" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50-32q34 22 60 0l-4 16q-24 14-52 0z" fill="#d81e4a"/>
+    </g>
+  </svg>
+</header>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));background:#12304d}
+.tips>div{padding:clamp(30px,5vw,56px) max(5vw,16px);color:#fff;background:#1c6a8f}
+.tips>div+div{background:#c91a45}.tips b{display:block;font-size:clamp(56px,9vw,92px);line-height:1;font-weight:700;margin:8px 0}.tips p{margin:0}
+</style>
+<section id="gewinne" aria-labelledby="hg">
+  <div class="band" style="padding-bottom:28px"><div class="in"><h2 id="hg">Zwei Tipps, zwei Gewinne</h2><p style="margin:0">Vor dem Start legst du dich fest. Ein einziger Titel in deinem Depot, der dein Ziel schafft, reicht zum Gewinnen.</p></div></div>
+  <div class="tips"><div><h3>Sicherer Tipp: mindestens 10 % Plus</h3><b>20 €</b><p>Auch wenn dein Titel 18 % schafft, bleibt es bei 20 €.</p></div><div><h3>Mutiger Tipp: mindestens 15 % Plus</h3><b>50 €</b><p>Wenn du höchstens 12 % schaffst, bekommst du nichts.</p></div></div>
+</section>
+
+<style>
+#regeln ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 48px;counter-reset:r}
+#regeln li{counter-increment:r;display:grid;grid-template-columns:52px 1fr;gap:16px}
+#regeln li::before{content:counter(r);width:52px;height:52px;border-radius:50%;background:var(--sun);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:24px}
+#regeln li p{margin:4px 0 0}
+</style>
+<section id="regeln" class="band"><div class="in"><h2>Die Spielregeln</h2>
+<ol>
+<li><div><h3>Tipp abgeben</h3><p>Wähle 10 % oder 15 %. Ab dem ersten Spieltag darfst du den Tipp nicht mehr ändern.</p></div></li>
+<li><div><h3>Depot füllen</h3><p>Suche dir 3 bis 5 verschiedene Titel aus. Ein Titel ist eine Aktie oder ein ETF, also ein Korb aus vielen Aktien.</p></div></li>
+<li><div><h3>Einstiegskurs aufschreiben</h3><p>Es zählt der Schlusskurs am ersten Spieltag.</p></div></li>
+<li><div><h3>Tauschen</h3><p>Du darfst an beliebig vielen Tagen tauschen, aber höchstens 2 Titel pro Tag.</p></div></li>
+<li><div><h3>Immer mindestens 3 Titel</h3><p>Du darfst auch Titel abgeben, ohne neue zu nehmen. Es müssen aber immer 3 bis 5 in deinem Depot sein.</p></div></li>
+<li><div><h3>Erst aufschreiben, dann gilt es</h3><p>Trage den Tausch vor 17 Uhr ein und lass ihn abzeichnen. Für den neuen Titel zählt der Schlusskurs dieses Tages.</p></div></li>
+<li><div><h3>Neuer Titel, neuer Start</h3><p>Ein neu übernommener Titel beginnt bei 0 %, und seine drei Monate fangen neu an. Das gilt auch, wenn du ihn früher schon einmal hattest.</p></div></li>
+<li><div><h3>Ein Treffer nach mindestens drei Monaten reicht</h3><p>Ein Titel muss mindestens drei Monate in deinem Depot sein, bevor er zählt. Liegt sein Schlusskurs dann an mindestens fünf aufeinanderfolgenden Börsentagen bei deinem Zielkurs oder höher, hast du gewonnen und bist fertig. Tage vor Ablauf der drei Monate zählen nicht mit.</p></div></li>
+<li><div><h3>Nach vier Monaten fliegt ein Titel raus</h3><p>Hat ein Titel vier Monate nach der Übernahme keinen Treffer geschafft, fliegt er aus deinem Depot. Hast du dann weniger als 3 Titel, nimmst du sofort neue dazu. Diese Nachrücker zählen nicht zu den 2 Titeln pro Tag.</p></div></li>
+</ol></div></section>
+
+<style>
+#rechner{background:var(--sea)}
+#rechner .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 56px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#res{display:grid;gap:12px;margin-top:20px}#res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:8px}#res strong{font-size:28px;white-space:nowrap}
+</style>
+<section id="rechner" class="band"><div class="in">
+<div><h2>Zielkurs ausrechnen</h2><p>Rechne gleich beim Einstieg deinen Zielkurs aus: Einstiegskurs × 1,10 bei 10 % oder × 1,15 bei 15 %.</p>
+<p>Dein Ergebnis in Prozent ist (Schlusskurs − Einstiegskurs) ÷ Einstiegskurs × 100. Gerundet wird nicht: 9,99 % sind noch keine 10 %.</p><p style="margin:0">Mia nimmt eine Aktie für 40,00 €. Nach drei Monaten schließt sie fünf Börsentage lang bei 45,00 €. Mit dem 10-%-Tipp hat Mia gewonnen, mit dem 15-%-Tipp muss sie weiter warten.</p></div>
+<div><div class="two"><label for="c1">Einstiegskurs in €<input id="c1" inputmode="decimal" value="40,00"></label><label for="c2">Schlusskurs in €<input id="c2" inputmode="decimal" value="45,00"></label></div><div id="res" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+#aufgaben{background:#12304d;color:#fff}
+#aufgaben .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;margin-top:26px}
+#aufgaben .g h3{color:#ffd23f;font-size:24px;margin-bottom:8px}#aufgaben ul{margin:0;padding-left:20px}#aufgaben li{margin-bottom:10px}
+footer{background:#ffd23f;color:#12304d}footer p{margin:0;font-weight:500}
+</style>
+<section id="aufgaben" class="band"><div class="in"><h2>Bedingung für die Teilnahme</h2>
+<p>Mitspielen darf, wer vor dem Start seine zwei Fragen oder Aufgaben bearbeitet, die Ergebnisse den anderen vorträgt und Nachfragen dazu beantworten kann.</p>
+<div class="g"><div><h3>Mitspieler 1</h3><ul><li>Was ist eine Aktie, und warum geben Unternehmen Aktien aus? Was ist eine Dividende, und wer bekommt sie?</li><li>Warum steigen und fallen Aktienkurse?</li></ul></div>
+<div><h3>Mitspieler 2</h3><ul><li>Wo und wie kauft man Aktien?</li><li>Welche Faktoren beeinflussen den Aktienkurs, und warum?</li></ul></div>
+<div><h3>Mitspieler 3</h3><ul><li>Baue ein Excel-Sheet, mit dem sich das Spiel mit allen Änderungen verfolgen lässt.</li><li>Lege ein zweites Excel-Sheet mit Brancheninformationen an. Verknüpfe die Branche jeder Aktie per SVERWEIS mit diesen Informationen.</li></ul></div></div></div></section>
+<footer class="band" style="padding-block:28px"><div class="in"><p>Ein Lernspiel ohne echtes Geld an der Börse. Keine Anlageberatung.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const num=s=>{s=String(s).trim().replace(/[€\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)&&+s>0?+s:null};
+const eur=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+// Prozent werden abgeschnitten, nicht gerundet: 9,99 % sind noch keine 10 %
+const pct=n=>{const v=Math.trunc(n*100+Math.sign(n)*1e-6)/100;return (v>0?'+':'')+v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'};
+const target=(e,t)=>Math.ceil(e*(100+t)-1e-6)/100;
+const reached=(p,e,t)=>p*100>=e*(100+t)-1e-6;
+const gain=(p,e)=>(p-e)/e*100;
+const calc=()=>{const e=num($('c1').value),c=num($('c2').value);$('res').innerHTML=e?`<div>Zielkurs bei 10 % <strong>${eur(target(e,10))}</strong></div><div>Zielkurs bei 15 % <strong>${eur(target(e,15))}</strong></div>`+(c?`<div>Dein Ergebnis <strong>${pct(gain(c,e))}</strong></div><div>${reached(c,e,15)?'Beide Zielkurse sind erreicht.':reached(c,e,10)?'Der Zielkurs bei 10 % ist erreicht, der bei 15 % noch nicht.':'Noch kein Zielkurs erreicht.'}</div>`:''):'<div>Gib einen Einstiegskurs ein, zum Beispiel 40,00.</div>'};
+$('c1').oninput=$('c2').oninput=calc;calc();
+}
+</script>
+</body>
+</html>
