@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das Börsenspiel</title>
+<meta name="claude:search" content="Webseite zu einem Börsenspiel für Kinder: Spielregeln, Gewinne, Zielkurs-Rechner und ein Depot für drei Mitspieler zum Mitführen von Kursen und Tauschen. Bunte Berglandschaft mit einem Stier, der auf einer Kurslinie zu zwei Fahnen bei 5 % und 8 % klettert. Auch: Aktienspiel, Planspiel Börse, Depot-Tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf5,#10243a);--ink:light-dark(#12304d,#f3f6ee);--sun:light-dark(#ffd23f,#e9b71f);--on:#12304d;--pink:light-dark(#d81e4a,#ff7f9b);--sea:light-dark(#c9ecec,#1b4557);--card:light-dark(#fff,#1a354f);--line:light-dark(#12304d33,#f3f6ee3d);--ok:light-dark(#0b6b4f,#7fe0bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Fredoka,ui-rounded,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:18px}h3{font-size:21px;font-weight:600}
+p{margin:0 0 14px;max-width:66ch}
+.band{padding:clamp(36px,6vw,72px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
+a{color:inherit}button,input,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:14px;background:transparent;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.main{background:var(--sun);color:var(--on);border-color:var(--on)}
+input,textarea{min-height:44px;width:100%;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-size:17px}
+label{display:block;font-weight:500;font-size:15px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#8fdcf0;color:#12304d;position:relative}
+header .in{padding:18px max(5vw,16px) 0;max-width:1240px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600}nav a{padding:10px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+header h1{margin:26px 0 12px}header p{font-size:19px;max-width:44ch}
+header .btn{border-color:#12304d;margin:4px 8px 0 0}
+header .main{background:#ffd23f}
+header svg{display:block;width:100%;height:clamp(270px,42vw,470px);margin-top:-10px}
+</style>
+<header>
+  <div class="in">
+    <nav aria-label="Seite"><a href="#gewinne">Gewinne</a><a href="#regeln">Regeln</a><a href="#rechner">Rechner</a><a href="#depot">Depot</a><a href="#aufgaben">Aufgaben</a></nav>
+    <h1>Das Börsenspiel</h1>
+    <p>Finde eine Aktie oder einen ETF, der in drei Monaten kräftig steigt. Du kaufst nichts in echt und kannst kein Geld verlieren.</p>
+    <a class="btn main" href="#depot">Zum Depot</a><a class="btn" href="#regeln">Regeln lesen</a>
+  </div>
+  <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ein Stier klettert auf einer Kurslinie zu den Fahnen bei 5 und 8 Prozent">
+    <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fb0"/><stop offset="1" stop-color="#63b7c4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffae34"/></linearGradient></defs>
+    <circle cx="330" cy="120" r="58" fill="#fff3b8"/>
+    <g fill="#fff"><path d="M130 150q8-34 44-28 18-32 52-12 34-6 34 26 22 2 20 18H124q-6-2 6-4z" opacity=".9"/><path d="M640 92q6-24 32-20 14-24 40-8 26-4 26 18 16 2 14 14H634q-4-2 6-4z" opacity=".85"/></g>
+    <path d="M0 330Q120 210 230 270T460 220 700 250 930 130 1200 230V460H0z" fill="#74c5d8"/>
+    <path d="M0 390Q150 290 300 335T600 290 860 200 1200 300V460H0z" fill="url(#g1)"/>
+    <path d="M0 440L250 400 330 418 520 330 600 352 760 236 840 262 985 130 1200 150V460H0z" fill="url(#g2)"/>
+    <path d="M985 130L1200 150V460H1040z" fill="#f08c2e" opacity=".5"/>
+    <path d="M0 440L250 400 330 418 520 330 600 352 760 236 840 262 985 130" fill="none" stroke="#12304d" stroke-width="9" stroke-linejoin="round"/>
+    <g font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#fff"><path d="M760 236V118" stroke="#12304d" stroke-width="7" stroke-linecap="round"/><path d="M763 120h92l-18 25 18 25h-92z" fill="#2077a0"/><text x="773" y="156">5 %</text><path d="M985 130V20" stroke="#12304d" stroke-width="7" stroke-linecap="round"/><path d="M988 22h100l-18 27 18 27H988z" fill="#d81e4a"/><text x="1000" y="60">8 %</text></g>
+    <g transform="translate(560 268) rotate(-24)">
+      <path d="M-78-14q-26-18-20-46" fill="none" stroke="#7a3b22" stroke-width="7" stroke-linecap="round"/><circle cx="-98" cy="-62" r="8" fill="#4d2314"/>
+      <g fill="#7a3b22"><path d="M-62 10h20v52h-20zM22 10h20v50H22z"/></g>
+      <path d="M-80-6Q-82-52-30-52H36Q66-50 64-12 62 28 26 28H-46Q-78 28-80-6z" fill="#a4532f"/><path d="M-78 4Q-20 24 64-8 60 28 26 28H-46Q-76 28-78 4z" fill="#8a4326"/>
+      <g fill="#a4532f"><path d="M-44 14h20v50h-20zM40 8h20v50H40z"/></g><g fill="#3a1a10"><path d="M-62 56h20v10h-20zM-44 58h20v10h-20zM22 54h20v10H22zM40 52h20v10H40z"/></g>
+      <path d="M62-86Q40-92 42-116 58-104 76-98zM106-90Q128-98 124-122 110-108 92-100z" fill="#fff6dc"/>
+      <path d="M46-70l-20-6 16 20zM116-74l20-8-14 22z" fill="#8a4326"/>
+      <path d="M52-96Q84-108 112-96 120-60 108-34 84-20 60-32 44-62 52-96z" fill="#b9643b"/><ellipse cx="86" cy="-40" rx="28" ry="18" fill="#f3c9a4"/><g fill="#3a1a10"><circle cx="76" cy="-43" r="3.6"/><circle cx="97" cy="-44" r="3.6"/><circle cx="69" cy="-74" r="5.5"/><circle cx="99" cy="-75" r="5.5"/></g><path d="M76-32q11 8 22-1" fill="none" stroke="#3a1a10" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M50-32q34 22 60 0l-4 16q-24 14-52 0z" fill="#d81e4a"/>
+    </g>
+  </svg>
+</header>
+
+<style>
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));background:#12304d}
+.tips>div{padding:clamp(30px,5vw,56px) max(5vw,16px);color:#fff;background:#1c6a8f}
+.tips>div+div{background:#c91a45}.tips b{display:block;font-size:clamp(56px,9vw,92px);line-height:1;font-weight:700;margin:8px 0}.tips p{margin:0}
+</style>
+<section id="gewinne" aria-labelledby="hg">
+  <div class="band" style="padding-bottom:28px"><div class="in"><h2 id="hg">Zwei Tipps, zwei Gewinne</h2><p style="margin:0">Vor dem Start legst du dich fest. Ein einziger Titel in deinem Depot, der dein Ziel schafft, reicht zum Gewinnen.</p></div></div>
+  <div class="tips"><div><h3>Sicherer Tipp: mindestens 5 % Plus</h3><b>20 €</b><p>Auch wenn dein Titel 9 % schafft, bleibt es bei 20 €.</p></div><div><h3>Mutiger Tipp: mindestens 8 % Plus</h3><b>50 €</b><p>Wenn du höchstens 6 % schaffst, bekommst du nichts.</p></div></div>
+</section>
+
+<style>
+#regeln ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:26px 48px;counter-reset:r}
+#regeln li{counter-increment:r;display:grid;grid-template-columns:52px 1fr;gap:16px}
+#regeln li::before{content:counter(r);width:52px;height:52px;border-radius:50%;background:var(--sun);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:24px}
+#regeln li p{margin:4px 0 0}
+</style>
+<section id="regeln" class="band"><div class="in"><h2>Die Spielregeln</h2>
+<ol>
+<li><div><h3>Tipp abgeben</h3><p>Wähle 5 % oder 8 %. Ab dem ersten Spieltag darfst du den Tipp nicht mehr ändern.</p></div></li>
+<li><div><h3>Depot füllen</h3><p>Suche dir 3 bis 5 verschiedene Titel aus. Ein Titel ist eine Aktie oder ein ETF, also ein Korb aus vielen Aktien.</p></div></li>
+<li><div><h3>Einstiegskurs aufschreiben</h3><p>Es zählt der Schlusskurs am ersten Spieltag.</p></div></li>
+<li><div><h3>Tauschen</h3><p>Du darfst an beliebig vielen Tagen tauschen, aber höchstens 2 Titel pro Tag.</p></div></li>
+<li><div><h3>Immer mindestens 3 Titel</h3><p>Du darfst auch Titel abgeben, ohne neue zu nehmen. Es müssen aber immer 3 bis 5 in deinem Depot sein.</p></div></li>
+<li><div><h3>Erst aufschreiben, dann gilt es</h3><p>Trage den Tausch vor 17 Uhr ein und lass ihn abzeichnen. Für den neuen Titel zählt der Schlusskurs dieses Tages.</p></div></li>
+<li><div><h3>Neuer Titel, neuer Start</h3><p>Ein neu übernommener Titel beginnt bei 0 % und bekommt eigene drei Monate. Das gilt auch, wenn du ihn früher schon einmal hattest.</p></div></li>
+<li><div><h3>Ein Treffer in drei Monaten reicht</h3><p>Erreicht der Schlusskurs eines Titels innerhalb von drei Monaten nach der Übernahme deinen Zielkurs, während er in deinem Depot ist, hast du gewonnen und bist fertig. Ohne Treffer zählt er danach nicht mehr.</p></div></li>
+</ol></div></section>
+
+<style>
+#rechner{background:var(--sea)}
+#rechner .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 56px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#res{display:grid;gap:12px;margin-top:20px}#res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line);padding-bottom:8px}#res strong{font-size:28px;white-space:nowrap}
+</style>
+<section id="rechner" class="band"><div class="in">
+<div><h2>Zielkurs ausrechnen</h2><p>Rechne gleich beim Einstieg deinen Zielkurs aus: Einstiegskurs × 1,05 bei 5 % oder × 1,08 bei 8 %.</p>
+<p>Dein Ergebnis in Prozent ist (Schlusskurs − Einstiegskurs) ÷ Einstiegskurs × 100. Gerundet wird nicht: 4,99 % sind noch keine 5 %.</p><p style="margin:0">Mia nimmt eine Aktie für 40,00 €. Nach sieben Wochen schließt sie bei 42,60 €. Mit dem 5-%-Tipp hat Mia gewonnen, mit dem 8-%-Tipp muss sie weiter warten.</p></div>
+<div><div class="two"><label for="c1">Einstiegskurs in €<input id="c1" inputmode="decimal" value="40,00"></label><label for="c2">Schlusskurs in €<input id="c2" inputmode="decimal" value="42,60"></label></div><div id="res" aria-live="polite"></div></div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{font-size:15px}.msg{min-height:26px;font-weight:600;color:var(--pink);margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row>label{flex:1 1 150px}.row>button{flex:none}
+.t{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-top:14px}
+.t header,.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.pc{font-size:26px;font-weight:700;white-space:nowrap}
+.bar{height:16px;border-radius:9px;background:var(--sea);overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--sun);border-radius:9px}.hit .bar i{background:var(--ok)}
+.win{background:var(--sun);color:var(--on);border-radius:20px;padding:20px 22px;font-size:20px;font-weight:600;margin-top:14px}
+.seg{display:flex;gap:8px}.seg [aria-pressed=true]{background:var(--sun);color:var(--on)}
+#log{padding-left:20px;margin:8px 0 0}details{margin-top:22px}summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:8px}
+</style>
+<section id="depot" class="band"><div class="in"><h2>Euer Depot</h2>
+<p style="margin:0">Trag ein, was du auch auf dein Spielblatt schreibst. Alles bleibt nur in diesem Browser auf diesem Gerät.</p>
+<div class="tabs" id="tabs"></div>
+<div id="msg" class="msg" role="status"></div>
+<div id="play"></div>
+<div class="row" style="margin-top:20px"><button id="undo">Rückgängig</button><button id="reset">Dieses Depot leeren</button></div>
+<details><summary>Sicherung und anderes Gerät</summary><p>Kopiere den Text und füge ihn auf dem anderen Gerät hier wieder ein.</p><label for="bak">Sicherungstext<textarea id="bak" rows="4"></textarea></label><div class="row" style="margin-top:10px"><button id="exp">Sicherung kopieren</button><button id="imp">Sicherung einspielen</button></div></details>
+</div></section>
+
+<style>
+#aufgaben{background:#12304d;color:#fff}
+#aufgaben .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px;margin-top:26px}
+#aufgaben .g h3{color:#ffd23f;font-size:24px;margin-bottom:8px}#aufgaben ul{margin:0;padding-left:20px}#aufgaben li{margin-bottom:10px}
+footer{background:#ffd23f;color:#12304d}footer p{margin:0;font-weight:500}
+</style>
+<section id="aufgaben" class="band"><div class="in"><h2>Bedingung für die Teilnahme</h2>
+<p>Mitspielen darf, wer vor dem Start seine zwei Fragen oder Aufgaben bearbeitet, die Ergebnisse den anderen vorträgt und Nachfragen dazu beantworten kann.</p>
+<div class="g"><div><h3>Mitspieler 1</h3><ul><li>Was ist eine Aktie, und warum geben Unternehmen Aktien aus? Was ist eine Dividende, und wer bekommt sie?</li><li>Warum steigen und fallen Aktienkurse?</li></ul></div>
+<div><h3>Mitspieler 2</h3><ul><li>Wo und wie kauft man Aktien?</li><li>Welche Faktoren beeinflussen den Aktienkurs, und warum?</li></ul></div>
+<div><h3>Mitspieler 3</h3><ul><li>Baue ein Excel-Sheet, mit dem sich das Spiel mit allen Änderungen verfolgen lässt.</li><li>Lege ein zweites Excel-Sheet mit Brancheninformationen an. Verknüpfe die Branche jeder Aktie per SVERWEIS mit diesen Informationen.</li></ul></div></div></div></section>
+<footer class="band" style="padding-block:28px"><div class="in"><p>Ein Lernspiel ohne echtes Geld an der Börse. Keine Anlageberatung.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),KEY='boersenspiel-v1';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const de=s=>s.split('-').reverse().join('.');
+// Gleicher Kalendertag drei Monate später, am Monatsende gekürzt
+const plus3=s=>{const [y,m,d]=s.split('-').map(Number),last=new Date(y,m+3,0).getDate();return iso(new Date(y,m+2,Math.min(d,last)))};
+const num=s=>{s=String(s).trim().replace(/[€\s]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(s)&&+s>0?+s:null};
+const eur=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+// Prozent werden abgeschnitten, nicht gerundet: 4,99 % sind noch keine 5 %
+const pct=n=>{const v=Math.trunc(n*100+Math.sign(n)*1e-6)/100;return (v>0?'+':'')+v.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' %'};
+const target=(e,t)=>Math.ceil(e*(100+t)-1e-6)/100;
+const reached=(p,e,t)=>p*100>=e*(100+t)-1e-6;
+const gain=(p,e)=>(p-e)/e*100;
+
+const empty=i=>({name:'Mitspieler '+(i+1),tip:null,start:null,titles:[]});
+const sample=()=>{const s=ago(40),T=(name,entry,...c)=>({name,date:s,entry,out:null,prices:c.map(([a,close])=>({date:ago(a),close}))});
+ return {...empty(0),sample:true,tip:8,start:s,titles:[T('Keksfabrik AG',40,[20,41.2],[5,42.6]),T('Raketen AG',118,[20,112],[5,109.5]),T('Welt-ETF',92.5,[20,93.1],[5,94.8])]}};
+let S={cur:0,players:[sample(),empty(1),empty(2)]},past=[],swap=null,sure=false;
+const valid=s=>s&&Array.isArray(s.players)&&s.players.length===3&&s.players.every(p=>p&&typeof p.name==='string'&&[null,5,8].includes(p.tip)&&(p.start===null||/^\d{4}-\d\d-\d\d$/.test(p.start))&&Array.isArray(p.titles)&&p.titles.every(t=>typeof t.name==='string'&&(t.date===null||/^\d{4}-\d\d-\d\d$/.test(t.date))&&(t.out===null||/^\d{4}-\d\d-\d\d$/.test(t.out))&&(t.entry===null||t.entry>0)&&Array.isArray(t.prices)&&t.prices.every(q=>/^\d{4}-\d\d-\d\d$/.test(q.date)&&q.close>0)));
+try{const s=JSON.parse(localStorage.getItem(KEY));if(valid(s))S={cur:[0,1,2].includes(s.cur)?s.cur:0,players:s.players}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const P=()=>S.players[S.cur],say=m=>$('msg').textContent=m||'';
+const change=f=>{const before=JSON.stringify(S),err=f();if(err){S=JSON.parse(before);say(err);return false}past.push(before);past=past.slice(-30);swap=null;sure=false;save();draw();say('');return true};
+
+// Treffer: Schlusskurs nach der Übernahme, innerhalb der Frist und vor der Abgabe
+const hitOf=(t,tip)=>t.entry&&t.date?[...t.prices].sort((a,b)=>a.date<b.date?-1:1).find(q=>q.date>t.date&&q.date<=plus3(t.date)&&(!t.out||q.date<t.out)&&reached(q.close,t.entry,tip)):null;
+const winOf=p=>p.start?p.titles.map(t=>({t,q:hitOf(t,p.tip)})).filter(x=>x.q).sort((a,b)=>a.q.date<b.q.date?-1:1)[0]:null;
+const act=p=>p.titles.filter(t=>!t.out);
+const same=(p,n)=>act(p).some(t=>t.name.toLowerCase()===n.toLowerCase());
+
+const card=(p,t,i,won)=>{
+ const q=[...t.prices].sort((a,b)=>a.date<b.date?1:-1)[0],g=t.entry&&q?gain(q.close,t.entry):0,h=hitOf(t,p.tip),end=plus3(t.date),over=!h&&today()>end;
+ return `<div class="t ${h?'hit':''}"><div class="top"><h3>${esc(t.name)}</h3><span class="pc">${t.entry?pct(g):'Kurs fehlt'}</span></div>
+ ${t.entry?`<div class="bar"><i style="width:${Math.max(0,Math.min(100,g/p.tip*100))}%"></i></div><div class="top note"><span>Einstieg ${eur(t.entry)} am ${de(t.date)}</span><span>Ziel ${eur(target(t.entry,p.tip))}</span><span>${h?'Treffer am '+de(h.date):over?'Zeit abgelaufen, zählt nicht mehr':'Zeit bis '+de(end)}</span></div>${q?`<p class="note" style="margin:4px 0 0">Letzter Schlusskurs: ${eur(q.close)} am ${de(q.date)}</p>`:''}`
+ :`<p class="note">Übernommen am ${de(t.date)}. Trage den Schlusskurs dieses Tages ein.</p>`}
+ ${won?'':`<div class="row" style="margin-top:12px">${t.entry?`<label for="d${i}">Datum<input type="date" id="d${i}" max="${today()}" value="${today()}"></label><label for="p${i}">Schlusskurs in €<input id="p${i}" inputmode="decimal"></label><button data-a="price" data-i="${i}">Eintragen</button>`:`<label for="e${i}">Einstiegskurs in €<input id="e${i}" inputmode="decimal"></label><button data-a="entry" data-i="${i}">Eintragen</button>`}<button data-a="swap" data-i="${i}">Tauschen</button></div>
+ ${swap===i?`<div class="row" style="margin-top:14px"><label for="sn">Neuer Titel (leer lassen: nur abgeben)<input id="sn" maxlength="60"></label><label for="sd">Tauschtag<input type="date" id="sd" max="${today()}" value="${today()}"></label><button class="main" data-a="doswap" data-i="${i}">Tausch festhalten</button><button data-a="noswap">Abbrechen</button></div>`:''}`}</div>`};
+
+const draw=()=>{
+ const p=P(),won=winOf(p),a=act(p);
+ $('tabs').innerHTML=S.players.map((x,i)=>`<button data-a="tab" data-i="${i}" aria-pressed="${i===S.cur}">${esc(x.name)}</button>`).join('');
+ let h=p.sample?'<p class="note">Das ist ein Beispiel mit erfundenen Firmen und Kursen. Leere das Depot, um selbst zu starten.</p>':'';
+ h+=`<div class="row"><label for="nm">Name<input id="nm" maxlength="30" value="${esc(p.name)}"></label><button data-a="name">Name speichern</button></div>`;
+ if(!p.start){
+  h+=`<div class="t"><h3>Dein Tipp</h3><div class="seg" style="margin-top:10px">${[5,8].map(n=>`<button data-a="tip" data-i="${n}" aria-pressed="${p.tip===n}">${n} % für ${n===5?20:50} €</button>`).join('')}</div></div>
+  <div class="t"><h3>Deine 3 bis 5 Titel</h3>${p.titles.map((t,i)=>`<div class="top" style="margin-top:10px;align-items:center"><span>${esc(t.name)}</span><button data-a="del" data-i="${i}" aria-label="${esc(t.name)} entfernen">Entfernen</button></div>`).join('')||'<p style="margin:8px 0 0">Noch kein Titel ausgesucht.</p>'}
+  ${p.titles.length<5?'<div class="row" style="margin-top:12px"><label for="an">Aktie oder ETF<input id="an" maxlength="60"></label><button data-a="add">Hinzufügen</button></div>':''}</div>
+  <div class="t"><div class="row"><label for="st">Erster Spieltag<input type="date" id="st" value="${today()}"></label><button class="main" data-a="start">Spiel starten</button></div><p class="note" style="margin:10px 0 0">Danach ist dein Tipp fest. Die Einstiegskurse trägst du nach Börsenschluss ein.</p></div>`;
+ }else{
+  h+=`<p style="margin:16px 0 0">Tipp: ${p.tip} % für ${p.tip===5?20:50} €. Start am ${de(p.start)}. ${a.length} Titel im Depot.</p>`;
+  if(won)h+=`<div class="win">Treffer! ${esc(won.t.name)} hat am ${de(won.q.date)} mit ${eur(won.q.close)} das Ziel geschafft. Du gewinnst ${p.tip===5?20:50} €.</div>`;
+  h+=p.titles.map((t,i)=>t.out?'':card(p,t,i,won)).join('');
+  if(!won&&a.length<5)h+='<div class="t"><h3>Titel dazunehmen</h3><div class="row" style="margin-top:8px"><label for="xn">Aktie oder ETF<input id="xn" maxlength="60"></label><label for="xd">Tag<input type="date" id="xd" max="'+today()+'" value="'+today()+'"></label><button data-a="more">Dazunehmen</button></div></div>';
+  const out=p.titles.filter(t=>t.out).sort((x,y)=>x.out<y.out?1:-1);
+  if(out.length)h+=`<h3 style="margin-top:24px">Abgegebene Titel</h3><ul id="log">${out.map(t=>`<li>${esc(t.name)}: ${de(t.date)} bis ${de(t.out)}</li>`).join('')}</ul>`;
+ }
+ $('play').innerHTML=h;$('undo').disabled=!past.length;$('reset').textContent=sure?'Wirklich leeren?':'Dieses Depot leeren';
+};
+
+const dayCheck=(p,d)=>!d?'Bitte wähle ein Datum.':d>today()?'Das Datum liegt in der Zukunft.':d<=p.start?'Tauschen geht erst nach dem ersten Spieltag.':'';
+// Höchstens 2 Titel pro Tag: gezählt wird die größere Zahl aus Abgaben und Zugängen
+const limit=(p,d)=>Math.max(p.titles.filter(t=>t.out===d).length,p.titles.filter(t=>t.date===d&&d!==p.start).length)>2?'An einem Tag darfst du höchstens 2 Titel tauschen.':'';
+const fresh=(name,date)=>({name,date,entry:null,out:null,prices:[]});
+const A={
+ tab:i=>{S.cur=i;swap=null;sure=false;save();draw();say('')},
+ name:()=>change(()=>{const n=$('nm').value.trim();if(!n)return 'Bitte gib einen Namen ein.';P().name=n}),
+ tip:n=>change(()=>{P().tip=n}),
+ add:()=>change(()=>{const n=$('an').value.trim(),p=P();if(!n)return 'Bitte gib eine Aktie oder einen ETF ein.';if(same(p,n))return 'Diesen Titel hast du schon.';p.titles.push(fresh(n,null))})&&$('an')?.focus(),
+ del:i=>change(()=>{P().titles.splice(i,1)}),
+ start:()=>change(()=>{const p=P(),d=$('st').value;if(!p.tip)return 'Wähle zuerst 5 % oder 8 %.';if(p.titles.length<3)return 'Du brauchst mindestens 3 Titel.';if(!d)return 'Bitte wähle den ersten Spieltag.';p.start=d;p.titles.forEach(t=>t.date=d)}),
+ entry:i=>change(()=>{const v=num($('e'+i).value),t=P().titles[i];if(!v)return 'Bitte gib einen Kurs ein, zum Beispiel 42,60.';if(t.date>today())return 'Der Spieltag liegt noch in der Zukunft.';t.entry=v}),
+ price:i=>change(()=>{const v=num($('p'+i).value),d=$('d'+i).value,t=P().titles[i];if(!v)return 'Bitte gib einen Kurs ein, zum Beispiel 42,60.';if(!d||d>today())return 'Bitte wähle ein Datum bis heute.';if(d<=t.date)return 'Kurse zählen erst ab dem Tag nach der Übernahme.';t.prices=t.prices.filter(q=>q.date!==d);t.prices.push({date:d,close:v})}),
+ swap:i=>{swap=i;draw();say('');$('sn').focus()},
+ noswap:()=>{swap=null;draw();say('')},
+ doswap:i=>change(()=>{const p=P(),t=p.titles[i],n=$('sn').value.trim(),d=$('sd').value,e=dayCheck(p,d);if(e)return e;if(d<=t.date)return 'Diesen Titel hast du an dem Tag erst übernommen.';if(!n&&act(p).length<=3)return 'Du musst mindestens 3 Titel behalten.';if(n&&same(p,n))return 'Diesen Titel hast du schon.';t.out=d;if(n)p.titles.push(fresh(n,d));return limit(p,d)}),
+ more:()=>change(()=>{const p=P(),n=$('xn').value.trim(),d=$('xd').value,e=dayCheck(p,d);if(!n)return 'Bitte gib eine Aktie oder einen ETF ein.';if(e)return e;if(same(p,n))return 'Diesen Titel hast du schon.';p.titles.push(fresh(n,d));return limit(p,d)})
+};
+$('depot').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](+b.dataset.i)});
+$('play').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))e.target.closest('.row')?.querySelector('button')?.click()});
+$('undo').onclick=()=>{if(past.length){S=JSON.parse(past.pop());swap=null;sure=false;save();draw();say('Letzte Änderung zurückgenommen.')}};
+$('reset').onclick=()=>{if(!sure){sure=true;draw();return}change(()=>{S.players[S.cur]=empty(S.cur)});say('Depot geleert. Mit „Rückgängig“ holst du es zurück.')};
+$('exp').onclick=async()=>{$('bak').value=JSON.stringify(S);try{await navigator.clipboard.writeText($('bak').value);say('Sicherung kopiert.')}catch{$('bak').select();say('Bitte den markierten Text selbst kopieren.')}};
+$('imp').onclick=()=>{let s=null;try{s=JSON.parse($('bak').value)}catch{}if(!valid(s)){say('Dieser Text ist keine gültige Sicherung.');return}change(()=>{S={cur:0,players:s.players}});say('Sicherung eingespielt.')};
+const calc=()=>{const e=num($('c1').value),c=num($('c2').value);$('res').innerHTML=e?`<div>Zielkurs bei 5 % <strong>${eur(target(e,5))}</strong></div><div>Zielkurs bei 8 % <strong>${eur(target(e,8))}</strong></div>`+(c?`<div>Dein Ergebnis <strong>${pct(gain(c,e))}</strong></div><div>${reached(c,e,8)?'Beide Ziele sind geschafft.':reached(c,e,5)?'Das 5-%-Ziel ist geschafft, das 8-%-Ziel noch nicht.':'Noch kein Ziel geschafft.'}</div>`:''):'<div>Gib einen Einstiegskurs ein, zum Beispiel 40,00.</div>'};
+$('c1').oninput=$('c2').oninput=calc;calc();draw();
+}
+</script>
+</body>
+</html>

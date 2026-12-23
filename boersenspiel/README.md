@@ -1,0 +1,20 @@
+# Das Börsenspiel
+
+Webseite zu einem Börsenspiel für Kinder, gespielt ohne echte Käufe an der Börse.
+
+## Inhalt
+
+- Spielregeln und Gewinne (20 € bei 5 %, 50 € bei 8 %)
+- Rechner für Zielkurs und Ergebnis in Prozent
+- Depot für drei Mitspieler mit Kursen, Tauschen und Dreimonatsfrist je Titel
+- Fragen und Aufgaben für die Teilnahme
+
+## Starten
+
+`index.html` im Browser öffnen. Es gibt keine Installation und keinen Server.
+
+## Daten
+
+Namen, Titel und Kurse liegen nur im Browser (`localStorage`) des jeweiligen Geräts. Unter „Sicherung und anderes Gerät“ lassen sie sich als Text übertragen. Kurse werden von Hand eingetragen.
+
+Die Schrift Fredoka wird von Google Fonts geladen. Ohne Internet nutzt die Seite eine Ersatzschrift.
